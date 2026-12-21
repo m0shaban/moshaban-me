@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>المهندس محمد شعبان إبراهيم العتماني — مقالات وأفكار</title>
+    <title>المهندس محمد شعبان إبراهيم العتماني | مقالات وأفكار</title>
     <link>https://moshaban.me/articles</link>
     <atom:link href="https://moshaban.me/rss.xml" rel="self" type="application/rss+xml" />
     <description>مقالات عملية في الذكاء الاصطناعي للمؤسسات، وهندسة الحلول، والتحول الرقمي، وتأهيل الشباب.</description>
     <language>ar</language>
-    <lastBuildDate>Mon, 21 Dec 2026 18:08:31 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 18:12:46 GMT</lastBuildDate>
     <item>
       <title>لماذا أصبحت التكنولوجيا اليوم هي المعيار الفاصل بين الدول؟</title>
       <link>https://moshaban.me/articles/technology-as-measure-of-progress</link>

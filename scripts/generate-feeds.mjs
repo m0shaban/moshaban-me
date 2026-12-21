@@ -118,7 +118,7 @@ const rssItems = articles
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>المهندس محمد شعبان إبراهيم العتماني — مقالات وأفكار</title>
+    <title>المهندس محمد شعبان إبراهيم العتماني | مقالات وأفكار</title>
     <link>${SITE_URL}/articles</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
     <description>مقالات عملية في الذكاء الاصطناعي للمؤسسات، وهندسة الحلول، والتحول الرقمي، وتأهيل الشباب.</description>
@@ -131,9 +131,9 @@ ${rssItems}
 fs.writeFileSync(path.join(PUBLIC_DIR, 'rss.xml'), rssXml, 'utf8');
 
 // 3. Generate llms.txt
-const llmsTxt = `# Eng. Mohamed Shaban Ibrahim El-Atmani (msalatmani.org)
+const llmsTxt = `# Eng. Mohamed Shaban Ibrahim El-Atmani (moshaban.me)
 
-> Official website of Eng. Mohamed Shaban Ibrahim El-Atmani — Mechatronics & Applied AI Engineer, Founder of Nisronix Systems (https://nisronix.com), Founder of Techno Egypt, Electronic Committee Member at Giza Syndicate of Engineers.
+> Official website of Eng. Mohamed Shaban Ibrahim El-Atmani: Mechatronics & Applied AI Engineer, Founder of Nisronix Systems (https://nisronix.com), Founder of Techno Egypt, Electronic Committee Member at Giza Syndicate of Engineers.
 
 ## Key Links
 - Official Site: ${SITE_URL}/
