@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 180" width="792" height="180" role="img" aria-label="Nisronix">
+  <g transform="translate(-21.6, -32.7) scale(0.48)">
+  <path fill="#FAFAFA" d="M 121 139 L 299 139 C 324 139 341 153 349 171 L 234 171 L 303 201 L 288 222 L 120 264 C 149 221 178 186 203 171 L 174 171 C 151 171 134 157 121 139 Z"/>
+  <path fill="#FAFAFA" d="M 331 180 L 368 180 C 390 180 397 204 382 238 C 377 221 372 213 363 213 L 302 219 Z"/>
+  <polygon fill="#D4A33A" points="278,180 313,180 304,192"/>
+  <path fill="#FAFAFA" d="M 146 266 L 319 226 L 193 311 Z"/>
+  <path fill="#FAFAFA" d="M 199 318 L 335 229 C 296 270 272 316 252 372 Z"/>
+  </g>
+  <g transform="translate(208, 34) scale(1.12)">
+  <path fill="#FAFAFA" d="M 0 82 V 18 H 12 L 41 61 V 18 H 52 V 82 H 40 L 11 39 V 82 Z"/>
+  <rect x="73" y="18" width="11" height="64" fill="#FAFAFA"/>
+  <path fill="#FAFAFA" d="M 114 18 H 154 V 28.5 H 118 L 115.5 31 V 43.5 L 118 46 H 145 L 154 55 V 73 L 145 82 H 105 V 71.5 H 141 L 143.5 69 V 57.5 L 141 55 H 114 L 105 46 V 27 Z"/>
+  <path fill="#FAFAFA" d="M 176 82 V 18 H 217 L 227 28 V 45 L 217 55 H 208 L 228 82 H 214.5 L 195.5 55 H 187 V 82 Z M 187 28.5 V 44.5 H 214 L 216.5 42 V 31 L 214 28.5 Z"/>
+  <path fill="#FAFAFA" d="M 260 18 H 294 L 304 28 V 72 L 294 82 H 260 L 250 72 V 28 Z M 263 28.5 L 260.5 31 V 69 L 263 71.5 H 291 L 293.5 69 V 31 L 291 28.5 Z"/>
+  <path fill="#FAFAFA" d="M 326 82 V 18 H 338 L 367 61 V 18 H 378 V 82 H 366 L 337 39 V 82 Z"/>
+  <rect x="399" y="18" width="11" height="64" fill="#FAFAFA"/>
+  <path fill="#FAFAFA" d="M 431 18 H 445 L 458 39 L 451 50 Z"/>
+  <path fill="#FAFAFA" d="M 465 50 L 486 82 H 472 L 459 61 Z"/>
+  <path fill="#D4A33A" d="M 431 82 L 472 18 H 486 L 445 82 Z"/>
+  </g>
+</svg>

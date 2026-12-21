@@ -1,0 +1,18 @@
+name: Scheduled Article Publish
+
+on:
+  schedule:
+    # Rebuild twice a week (Sunday & Wednesday at 08:00 UTC) so future publishDate articles go live automatically
+    - cron: '0 8 * * 0,3'
+  workflow_dispatch:
+
+jobs:
+  trigger-cloudflare-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages Deploy Hook
+        if: ${{ secrets.CF_PAGES_DEPLOY_HOOK != '' }}
+        run: curl -fsS -X POST "${{ secrets.CF_PAGES_DEPLOY_HOOK }}"
+      - name: Notice when hook is not yet configured
+        if: ${{ secrets.CF_PAGES_DEPLOY_HOOK == '' }}
+        run: echo "Add CF_PAGES_DEPLOY_HOOK secret in GitHub repo settings to enable automatic scheduled deploys."

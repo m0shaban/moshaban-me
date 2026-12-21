@@ -1,0 +1,84 @@
+media:
+  input: public/assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: articles
+    label: المقالات والكتابات (Articles)
+    type: collection
+    path: content/articles
+    view:
+      fields: [title_ar, category, publishDate, status]
+      primary: title_ar
+      sort: [publishDate]
+      default:
+        sort: publishDate
+        order: desc
+    fields:
+      - name: slug
+        label: الرابط (Slug — إنجليزي بدون مسافات)
+        type: string
+        required: true
+      - name: status
+        label: حالة النشر
+        type: select
+        options:
+          values: [published, draft]
+        default: published
+      - name: publishDate
+        label: تاريخ النشر (يدعم الجدولة المستقبلية)
+        type: date
+        required: true
+      - name: category
+        label: القسم
+        type: select
+        options:
+          values:
+            - value: policy
+              label: السياسات التقنية والسيادة الرقمية
+            - value: enterprise-ai
+              label: الذكاء الاصطناعي للمؤسسات
+            - value: fde
+              label: هندسة الحلول الميدانية (FDE)
+            - value: youth
+              label: الشباب وسوق العمل
+            - value: engineering
+              label: الهندسة والمصدر المفتوح
+        default: enterprise-ai
+      - name: featured
+        label: مقال مميز
+        type: boolean
+        default: false
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        required: true
+      - name: title_en
+        label: Title (English)
+        type: string
+        required: true
+      - name: excerpt_ar
+        label: الملخص (عربي)
+        type: text
+        required: true
+      - name: excerpt_en
+        label: Excerpt (English)
+        type: text
+        required: true
+      - name: readTime_ar
+        label: مدة القراءة (عربي)
+        type: string
+        default: 4 دقائق قراءة
+      - name: readTime_en
+        label: Read Time (English)
+        type: string
+        default: 4 min read
+      - name: relatedUrl
+        label: رابط مرتبط (اختياري)
+        type: string
+      - name: relatedLabel
+        label: عنوان الرابط المرتبط
+        type: string
+      - name: body
+        label: نص المقال (اكتب العربي أولاً، ثم أضف فاصل ---EN--- للنص الإنجليزي)
+        type: rich-text

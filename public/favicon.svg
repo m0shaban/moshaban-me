@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Nisronix Mark">
+  <rect width="512" height="512" fill="#09090B"/>
+  <path fill="#FAFAFA" d="M 121 139 L 299 139 C 324 139 341 153 349 171 L 234 171 L 303 201 L 288 222 L 120 264 C 149 221 178 186 203 171 L 174 171 C 151 171 134 157 121 139 Z"/>
+  <path fill="#FAFAFA" d="M 331 180 L 368 180 C 390 180 397 204 382 238 C 377 221 372 213 363 213 L 302 219 Z"/>
+  <polygon fill="#D4A33A" points="278,180 313,180 304,192"/>
+  <path fill="#FAFAFA" d="M 146 266 L 319 226 L 193 311 Z"/>
+  <path fill="#FAFAFA" d="M 199 318 L 335 229 C 296 270 272 316 252 372 Z"/>
+</svg>
