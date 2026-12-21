@@ -12,7 +12,11 @@ readTime_ar: 5 دقائق قراءة
 readTime_en: 5 min read
 relatedUrl: https://nisronix.com
 relatedLabel: Nisronix Systems
+cover: "/assets/articles/cover-voice-automation.jpg"
 ---
+
+
+[diagram:no-api-erp-bridge]
 
 ## واقع الشركات القائمة
 
@@ -30,6 +34,9 @@ relatedLabel: Nisronix Systems
 التحول الرقمي الذكي بيحترم استقرار الشركة، وبيبدأ بتحقيق مكسب سريع وملموس خلال أسابيع قليلة بدل مشاريع بتقعد سنتين وما بتخلصش.
 
 ---EN---
+
+
+[diagram:no-api-erp-bridge]
 
 ## The Reality of Established Operations
 

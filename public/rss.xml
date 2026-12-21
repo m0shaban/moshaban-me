@@ -6,7 +6,7 @@
     <atom:link href="https://moshaban.me/rss.xml" rel="self" type="application/rss+xml" />
     <description>مقالات عملية في الذكاء الاصطناعي للمؤسسات، وهندسة الحلول، والتحول الرقمي، وتأهيل الشباب.</description>
     <language>ar</language>
-    <lastBuildDate>Mon, 21 Dec 2026 18:22:41 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 18:32:33 GMT</lastBuildDate>
     <item>
       <title>لماذا أصبحت التكنولوجيا اليوم هي المعيار الفاصل بين الدول؟</title>
       <link>https://moshaban.me/articles/technology-as-measure-of-progress/</link>
@@ -14,6 +14,14 @@
       <pubDate>Mon, 21 Dec 2026 08:00:00 GMT</pubDate>
       <description>قراءة مباشرة في التحول من استهلاك الأدوات التقنية المستوردة إلى امتلاك القدرة على بناء أنظمتنا وحماية بيانات مؤسساتنا.</description>
       <category>policy</category>
+    </item>
+    <item>
+      <title>ليه أنظمة البحث الذكي (RAG) بتفشل مع المستندات العربية، وإزاي بنحل المشكلة؟</title>
+      <link>https://moshaban.me/articles/why-rag-fails-on-arabic-documents/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/why-rag-fails-on-arabic-documents/</guid>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 GMT</pubDate>
+      <description>السبب الحقيقي وراء فشل أغلب أنظمة الذكاء الاصطناعي في قراءة العقود واللوائح العربية، مع معمارية الحل العملي خطوة بخطوة.</description>
+      <category>enterprise-ai</category>
     </item>
     <item>
       <title>ليه الشركات الكبرى والبنوك بتتجه للذكاء الاصطناعي الأوفلاين؟</title>
@@ -24,11 +32,27 @@
       <category>enterprise-ai</category>
     </item>
     <item>
+      <title>بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟</title>
+      <link>https://moshaban.me/articles/mcp-protocol-and-rbac-in-enterprise-ai/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/mcp-protocol-and-rbac-in-enterprise-ai/</guid>
+      <pubDate>Sun, 20 Dec 2026 08:00:00 GMT</pubDate>
+      <description>ليه ربط الذكاء الاصطناعي بقواعد بيانات الشركة بدون طبقة صلاحيات واضحة يمثل ثغرة خطيرة، وإزاي بروتوكول MCP بينظّم العلاقة بحدود محكمة.</description>
+      <category>fde</category>
+    </item>
+    <item>
       <title>يعني إيه مهندس حلول ميداني (FDE)؟ وليه السوق محتاجه أكتر من المبرمج التقليدي؟</title>
       <link>https://moshaban.me/articles/what-is-forward-deployed-engineering/</link>
       <guid isPermaLink="true">https://moshaban.me/articles/what-is-forward-deployed-engineering/</guid>
       <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
       <description>خلاصة الخبرة الميدانية وموسوعة هندسة الحلول: الفرق بين كتابة كود منعزل وبين النزول لأرض التشغيل لتحويل المشكلة لنظام شغال.</description>
+      <category>fde</category>
+    </item>
+    <item>
+      <title>ليه 80% من تجارب الذكاء الاصطناعي في الشركات بتقف عند الديمو وما بتوصلش للإنتاج؟</title>
+      <link>https://moshaban.me/articles/why-80-percent-of-enterprise-ai-demos-fail/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/why-80-percent-of-enterprise-ai-demos-fail/</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
+      <description>الفرق الحقيقي بين عرض تقديمي مبهر في قاعة الاجتماعات ونظام تشغيلي يتحمل ضغط الموظفين والعملاء كل يوم.</description>
       <category>fde</category>
     </item>
     <item>
@@ -38,6 +62,14 @@
       <pubDate>Fri, 18 Dec 2026 08:00:00 GMT</pubDate>
       <description>دروس من تجربة مبادرة تكنو إيجيبت والعمل مع آلاف الطلاب: ليه التكنولوجيا النهاردة ضرورية لكل التخصصات مش للمهندسين بس.</description>
       <category>youth</category>
+    </item>
+    <item>
+      <title>قوانين حماية البيانات في مصر والسعودية والإمارات (PDPL): إيه معناها عملياً للشركات؟</title>
+      <link>https://moshaban.me/articles/pdpl-data-protection-egypt-saudi-uae/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/pdpl-data-protection-egypt-saudi-uae/</guid>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 GMT</pubDate>
+      <description>قراءة عملية مبسطة لكيفية تأثير تشريعات حماية البيانات الشخصية في المنطقة على قرارات الذكاء الاصطناعي والاستضافة داخل الشركات.</description>
+      <category>policy</category>
     </item>
     <item>
       <title>وكلاء الصوت وواتساب باللهجة المصرية والخليجية: كيف تغيّر المبيعات وخدمة العملاء؟</title>

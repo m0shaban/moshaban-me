@@ -12,7 +12,11 @@ readTime_ar: 4 دقائق قراءة
 readTime_en: 4 min read
 relatedUrl: https://nisronix.com
 relatedLabel: Nisronix Systems
+cover: "/assets/articles/cover-voice-automation.jpg"
 ---
+
+
+[diagram:arabic-voice-whatsapp-flow]
 
 ## ليه الناس كانت بتكره «البوت» القديم؟
 
@@ -30,6 +34,9 @@ relatedLabel: Nisronix Systems
 الشركات اللي بتطبق وكلاء واتساب وصوت بشكل منضبط بتوقف تسرب العملاء المحتملين بعد ساعات العمل الرسمية، وبتقلل الضغط الروتيني على فريق المبيعات بحيث يركزوا طاقتهم على الصفقات الكبيرة والعملاء الجادين.
 
 ---EN---
+
+
+[diagram:arabic-voice-whatsapp-flow]
 
 ## Why Customers Hated Legacy Chatbots
 

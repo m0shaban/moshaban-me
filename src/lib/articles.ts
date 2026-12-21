@@ -6,7 +6,9 @@ export type MarkdownBlock =
   | { type: 'h2'; text: string }
   | { type: 'p'; text: string }
   | { type: 'quote'; text: string }
-  | { type: 'ul'; items: string[] };
+  | { type: 'ul'; items: string[] }
+  | { type: 'diagram'; id: string }
+  | { type: 'table'; headers: string[]; rows: string[][] };
 
 export interface MarkdownArticle {
   slug: string;
@@ -16,6 +18,7 @@ export interface MarkdownArticle {
   category: ArticleCategory;
   categoryLabel: { ar: string; en: string };
   featured: boolean;
+  cover: string;
   title: { ar: string; en: string };
   excerpt: { ar: string; en: string };
   readTime: { ar: string; en: string };
@@ -33,6 +36,14 @@ export const CATEGORY_LABELS: Record<ArticleCategory, { ar: string; en: string }
   policy: { ar: 'السياسات والسيادة الرقمية', en: 'Policy & Sovereignty' },
   youth: { ar: 'الشباب وسوق العمل', en: 'Youth & Careers' },
   engineering: { ar: 'الهندسة والمصدر المفتوح', en: 'Engineering & Open Source' },
+};
+
+export const DEFAULT_CATEGORY_COVER: Record<ArticleCategory, string> = {
+  'enterprise-ai': '/assets/articles/cover-sovereign-ai.jpg',
+  fde: '/assets/articles/cover-fde-engineering.jpg',
+  policy: '/assets/articles/cover-tech-policy.jpg',
+  youth: '/assets/articles/cover-youth-education.jpg',
+  engineering: '/assets/articles/cover-opensource-docs.jpg',
 };
 
 const AR_MONTHS = [
@@ -100,11 +111,24 @@ function parseFrontmatter(raw: string): { meta: Record<string, string>; body: st
   return { meta, body: match[2] };
 }
 
+function splitTableRow(line: string): string[] {
+  return line
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((c) => c.trim());
+}
+
+function isSeparatorRow(line: string): boolean {
+  return /^\|?(\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?$/.test(line.trim());
+}
+
 function parseMarkdownBlocks(text: string): MarkdownBlock[] {
   const blocks: MarkdownBlock[] = [];
   const lines = text.split(/\r?\n/);
   let paraBuffer: string[] = [];
   let listBuffer: string[] = [];
+  let tableBuffer: string[] = [];
 
   const flushPara = () => {
     if (paraBuffer.length) {
@@ -120,13 +144,45 @@ function parseMarkdownBlocks(text: string): MarkdownBlock[] {
     }
   };
 
+  const flushTable = () => {
+    if (tableBuffer.length >= 2) {
+      const headers = splitTableRow(tableBuffer[0]);
+      const startIdx = isSeparatorRow(tableBuffer[1]) ? 2 : 1;
+      const rows = tableBuffer.slice(startIdx).map(splitTableRow);
+      blocks.push({ type: 'table', headers, rows });
+    } else if (tableBuffer.length === 1) {
+      blocks.push({ type: 'p', text: tableBuffer[0] });
+    }
+    tableBuffer = [];
+  };
+
   for (const rawLine of lines) {
     const line = rawLine.trim();
     if (!line) {
       flushPara();
       flushList();
+      flushTable();
       continue;
     }
+
+    const diagMatch = line.match(/^\[diagram:([a-z0-9-]+)\]$/i);
+    if (diagMatch) {
+      flushPara();
+      flushList();
+      flushTable();
+      blocks.push({ type: 'diagram', id: diagMatch[1].toLowerCase() });
+      continue;
+    }
+
+    if (line.startsWith('|') && line.endsWith('|')) {
+      flushPara();
+      flushList();
+      tableBuffer.push(line);
+      continue;
+    }
+
+    flushTable();
+
     if (line.startsWith('## ')) {
       flushPara();
       flushList();
@@ -145,6 +201,7 @@ function parseMarkdownBlocks(text: string): MarkdownBlock[] {
   }
   flushPara();
   flushList();
+  flushTable();
   return blocks;
 }
 
@@ -173,6 +230,7 @@ const ALL_PARSED: MarkdownArticle[] = Object.entries(rawModules).map(([filePath,
   const slug = meta.slug || fileSlug;
   const category = normalizeCategory(meta.category);
   const publishDate = meta.publishDate || '2026-12-20';
+  const cover = meta.cover || DEFAULT_CATEGORY_COVER[category];
 
   const [arRaw, enRaw] = body.split(/\r?\n---EN---\r?\n/);
 
@@ -184,6 +242,7 @@ const ALL_PARSED: MarkdownArticle[] = Object.entries(rawModules).map(([filePath,
     category,
     categoryLabel: CATEGORY_LABELS[category],
     featured: meta.featured === 'true',
+    cover,
     title: {
       ar: meta.title_ar || slug,
       en: meta.title_en || meta.title_ar || slug,
@@ -230,9 +289,9 @@ export function getRelatedArticles(current: MarkdownArticle, limit = 3): Markdow
 
 export function getArticleShareUrl(slug: string): string {
   if (typeof window !== 'undefined' && window.location.origin.startsWith('http')) {
-    return `${window.location.origin}/articles/${slug}`;
+    return `${window.location.origin}/articles/${slug}/`;
   }
-  return `https://moshaban.me/articles/${slug}`;
+  return `https://moshaban.me/articles/${slug}/`;
 }
 
 export function getCategoryLabel(cat: ArticleCategory, locale: Locale): string {

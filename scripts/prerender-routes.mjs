@@ -34,10 +34,46 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+const DEFAULT_CATEGORY_COVER = {
+  'enterprise-ai': '/assets/articles/cover-sovereign-ai.jpg',
+  fde: '/assets/articles/cover-fde-engineering.jpg',
+  policy: '/assets/articles/cover-tech-policy.jpg',
+  youth: '/assets/articles/cover-youth-education.jpg',
+  engineering: '/assets/articles/cover-opensource-docs.jpg',
+};
+
+const DIAGRAM_LABELS = {
+  'sovereign-offline-stack': 'معمارية الذكاء الاصطناعي المؤسسي الأوفلاين (Zero Cloud Egress)',
+  'fde-vs-traditional': 'مقارنة نموذج مهندس الحلول الميداني (FDE) بالتطوير التقليدي',
+  'arabic-voice-whatsapp-flow': 'خط تشغيل وكيل الصوت وواتساب بالعربية مع التحقق من الـ CRM',
+  'no-api-erp-bridge': 'جسر أتمتة الأنظمة القديمة (Legacy ERP) بدون API',
+  'arabic-pdf-pipeline': 'معالجة ملفات PDF العربية وفك تشفير رموز /afii قبل البحث الهجين',
+  'university-to-industry-bridge': 'جسر الانتقال العملي من الجامعة لسوق التكنولوجيا الحديث',
+  'mcp-rbac-guard': 'بروتوكول MCP مع بوابة الصلاحيات (RBAC) ومنع حقن الأوامر',
+  'local-vs-cloud-tco': 'مقارنة التكلفة التراكمية بين السحابة والتشغيل المحلي (36 شهراً)',
+};
+
 function markdownToHtml(md) {
   const lines = String(md || '').split(/\r?\n/);
   const out = [];
   let inList = false;
+  let tableBuf = [];
+
+  const flushTable = () => {
+    if (tableBuf.length >= 2) {
+      const splitRow = (l) => l.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+      const headers = splitRow(tableBuf[0]);
+      const isSep = /^\|?(\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?$/.test(tableBuf[1]);
+      const rows = tableBuf.slice(isSep ? 2 : 1).map(splitRow);
+      out.push(
+        `<table><thead><tr>${headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${rows
+          .map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`)
+          .join('')}</tbody></table>`,
+      );
+    }
+    tableBuf = [];
+  };
+
   for (const rawLine of lines) {
     const line = rawLine.trim();
     if (!line) {
@@ -45,8 +81,29 @@ function markdownToHtml(md) {
         out.push('</ul>');
         inList = false;
       }
+      flushTable();
       continue;
     }
+    const diagMatch = line.match(/^\[diagram:([a-z0-9-]+)\]$/i);
+    if (diagMatch) {
+      if (inList) {
+        out.push('</ul>');
+        inList = false;
+      }
+      flushTable();
+      const cap = DIAGRAM_LABELS[diagMatch[1].toLowerCase()] || diagMatch[1];
+      out.push(`<figure><figcaption>${escapeHtml(cap)}</figcaption></figure>`);
+      continue;
+    }
+    if (line.startsWith('|') && line.endsWith('|')) {
+      if (inList) {
+        out.push('</ul>');
+        inList = false;
+      }
+      tableBuf.push(line);
+      continue;
+    }
+    flushTable();
     if (line.startsWith('## ')) {
       if (inList) {
         out.push('</ul>');
@@ -74,6 +131,7 @@ function markdownToHtml(md) {
     }
   }
   if (inList) out.push('</ul>');
+  flushTable();
   return out.join('\n');
 }
 
@@ -593,11 +651,10 @@ for (const page of staticPages) {
 // 3. Prerender every published article with full BlogPosting JSON-LD + Speakable + full Arabic & English HTML
 for (const art of publishedArticles) {
   const artUrl = `${SITE_URL}/articles/${art.slug}/`;
-  const cover = art.cover
-    ? art.cover.startsWith('http')
-      ? art.cover
-      : `${SITE_URL}${art.cover.startsWith('/') ? '' : '/'}${art.cover}`
-    : `${SITE_URL}/assets/gallery/ms_01.jpg`;
+  const rawCover = art.cover || DEFAULT_CATEGORY_COVER[art.category] || '/assets/gallery/ms_01.jpg';
+  const cover = rawCover.startsWith('http')
+    ? rawCover
+    : `${SITE_URL}${rawCover.startsWith('/') ? '' : '/'}${rawCover}`;
 
   // Keep <title> crisp for SERPs while keeping brand attribution
   const title =

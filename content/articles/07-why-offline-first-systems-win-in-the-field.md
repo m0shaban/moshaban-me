@@ -10,7 +10,11 @@ excerpt_ar: تجارب ميدانية من بناء أنظمة مخازن ونق
 excerpt_en: Field notes from building inventory, POS, and operational systems for real-world environments that cannot halt when connectivity drops.
 readTime_ar: 4 دقائق قراءة
 readTime_en: 4 min read
+cover: "/assets/articles/cover-sovereign-ai.jpg"
 ---
+
+
+[diagram:sovereign-offline-stack]
 
 ## الاختبار الحقيقي لأي نظام
 
@@ -30,6 +34,9 @@ readTime_en: 4 min read
 خلفية الميكاترونكس والعمل الميداني علّموني إن النظام الممتاز هو النظام الهادي اللي بيشيل عنك همّ الأعطال، ويشتغل بثبات في أصعب الظروف التشغيلية.
 
 ---EN---
+
+
+[diagram:sovereign-offline-stack]
 
 ## The Real Test of Any System
 

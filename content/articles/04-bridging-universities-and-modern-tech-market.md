@@ -12,7 +12,11 @@ readTime_ar: 4 دقائق قراءة
 readTime_en: 4 min read
 relatedUrl: https://www.facebook.com/technoegypt0/
 relatedLabel: Techno Egypt
+cover: "/assets/articles/cover-youth-education.jpg"
 ---
+
+
+[diagram:university-to-industry-bridge]
 
 ## المشكلة اللي شوفناها على الأرض
 
@@ -34,6 +38,9 @@ relatedLabel: Techno Egypt
 3. اهتم بإن يبقى عندك «دليل شغل» حقيقي تعرضه، لأن السوق النهاردة بيسألك عملت إيه بإيدك قبل ما يسألك حفظت إيه.
 
 ---EN---
+
+
+[diagram:university-to-industry-bridge]
 
 ## What We Saw on the Ground
 

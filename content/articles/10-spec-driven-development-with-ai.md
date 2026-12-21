@@ -10,7 +10,11 @@ excerpt_ar: خلاصة تجربة عملية مع التطوير السريع ب
 excerpt_en: Practical lessons from AI-accelerated engineering: speed without clear specifications only ships chaos faster.
 readTime_ar: 4 دقائق قراءة
 readTime_en: 4 min read
+cover: "/assets/articles/cover-fde-engineering.jpg"
 ---
+
+
+[diagram:fde-vs-traditional]
 
 ## فخ السرعة الوهمية
 
@@ -29,6 +33,9 @@ readTime_en: 4 min read
 ساعة واحدة في كتابة مواصفات دقيقة بتوفّر أسابيع من الترقيع وإعادة البناء.
 
 ---EN---
+
+
+[diagram:fde-vs-traditional]
 
 ## The Trap of False Speed
 

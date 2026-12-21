@@ -10,7 +10,11 @@ excerpt_ar: خلاصة الخبرة الميدانية وموسوعة هندسة
 excerpt_en: Field lessons on the difference between writing isolated code and embedding inside real operations to ship working systems.
 readTime_ar: 5 دقائق قراءة
 readTime_en: 5 min read
+cover: "/assets/articles/cover-fde-engineering.jpg"
 ---
+
+
+[diagram:fde-vs-traditional]
 
 ## الفجوة اللي بتفشّل المشاريع التقنية
 
@@ -32,6 +36,9 @@ readTime_en: 5 min read
 لأن أدوات الذكاء الاصطناعي النهاردة بقت تكتب الكود الروتيني بسرعة كبيرة. القيمة الحقيقية للمهندس في 2026 وما بعدها مش في سرعة كتابة السطور، بل في فهم المشكلة الصح، وتصميم معمارية آمنة، وتسليم نظام شغّال بيحقق نتيجة ملموسة للشركة.
 
 ---EN---
+
+
+[diagram:fde-vs-traditional]
 
 ## The Gap That Breaks Most Tech Projects
 

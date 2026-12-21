@@ -12,6 +12,7 @@ readTime_ar: 4 دقائق قراءة
 readTime_en: 4 min read
 relatedUrl: https://nisronix.com
 relatedLabel: nisronix.com
+cover: "/assets/articles/cover-tech-policy.jpg"
 ---
 
 ## المعادلة تغيّرت بالكامل

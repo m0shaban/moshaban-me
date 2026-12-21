@@ -12,7 +12,11 @@ readTime_ar: 5 دقائق قراءة
 readTime_en: 5 min read
 relatedUrl: https://nisronix.com
 relatedLabel: Nisronix Systems
+cover: "/assets/articles/cover-sovereign-ai.jpg"
 ---
+
+
+[diagram:local-vs-cloud-tco]
 
 ## الفاتورة اللي بتكبر فجأة
 
@@ -29,6 +33,9 @@ relatedLabel: Nisronix Systems
 ابدأ صح بقياس حجم الاستخدام الحقيقي لمدة 30 يوم، وبعدها قرر هل تمشي سحابي، ولا محلي بالكامل، ولا نموذج هجين يجمع بين الاتنين بأقل تكلفة وأعلى أمان.
 
 ---EN---
+
+
+[diagram:local-vs-cloud-tco]
 
 ## The Bill That Grows Overnight
 

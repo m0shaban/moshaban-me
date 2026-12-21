@@ -12,7 +12,11 @@ readTime_ar: 5 دقائق قراءة
 readTime_en: 5 min read
 relatedUrl: https://nisronix.com
 relatedLabel: Nisronix Systems
+cover: "/assets/articles/cover-sovereign-ai.jpg"
 ---
+
+
+[diagram:sovereign-offline-stack]
 
 ## المشكلة اللي بتوقف أغلب المؤسسات
 
@@ -32,6 +36,9 @@ relatedLabel: Nisronix Systems
 الشركة اللي بتبني منظومة ذكاء اصطناعي محلية بتكسب ثلاث حاجات في وقت واحد: خصوصية كاملة لبياناتها، تكلفة ثابتة ومعروفة بدل فواتير API مفتوحة بتزيد كل شهر، واستمرارية عمل حتى لو الإنترنت الخارجي فيه مشكلة.
 
 ---EN---
+
+
+[diagram:sovereign-offline-stack]
 
 ## The Bottleneck Stopping Real Adoption
 

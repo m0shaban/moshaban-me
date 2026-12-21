@@ -333,28 +333,37 @@ export function HomePage() {
             </a>
           </div>
 
-          <div className="rows">
+          <div className="article-grid">
             {publishedArticles.slice(0, 4).map((art) => (
               <a
                 key={art.slug}
                 href={`/articles/${art.slug}`}
-                className="row"
+                className="article-card"
                 onClick={(e) => {
                   e.preventDefault();
                   navigate(`/articles/${art.slug}`);
                 }}
               >
-                <div className="row__main">
-                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                    <span className="badge badge--brass">{art.categoryLabel[locale]}</span>
-                    <span className="row__title">{art.title[locale]}</span>
-                  </div>
-                  <span className="row__sub">{art.excerpt[locale]}</span>
+                <div className="article-card__cover">
+                  <img src={art.cover} alt={art.title[locale]} loading="lazy" />
                 </div>
-                <span className="row__meta">
-                  <Calendar size={12} strokeWidth={1.7} aria-hidden="true" />
-                  <span>{art.dateLabel[locale]}</span>
-                </span>
+                <div className="article-card__body">
+                  <span className="badge badge--brass" style={{ alignSelf: 'flex-start' }}>
+                    {art.categoryLabel[locale]}
+                  </span>
+                  <h3 className="article-card__title">{art.title[locale]}</h3>
+                  <p className="article-card__excerpt">{art.excerpt[locale]}</p>
+                  <div className="article-card__foot">
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <Calendar size={12} strokeWidth={1.7} aria-hidden="true" />
+                      <span>{art.dateLabel[locale]}</span>
+                    </span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <Clock size={12} strokeWidth={1.7} aria-hidden="true" />
+                      <span>{art.readTime[locale]}</span>
+                    </span>
+                  </div>
+                </div>
               </a>
             ))}
           </div>

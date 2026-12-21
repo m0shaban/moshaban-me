@@ -24,6 +24,7 @@ import {
 } from '@/lib/articles';
 import { ReadingProgress, Reveal } from '@/components/Motion';
 import { AuthorSignature } from '@/components/AuthorSignature';
+import { ArticleDiagram } from '@/components/ArticleDiagram';
 
 const CATEGORIES: Array<'all' | ArticleCategory> = [
   'all',
@@ -99,9 +100,14 @@ export function ArticlesPage({ slug }: { slug?: string }) {
             </div>
 
             <h1 className="page-title">{article.title[locale]}</h1>
-            <p className="page-lede" style={{ marginBottom: 24 }}>
+            <p className="page-lede" style={{ marginBottom: 22 }}>
               {article.excerpt[locale]}
             </p>
+
+            {/* ── Editorial Cover Illustration ───────────────────────── */}
+            <figure className="article-cover">
+              <img src={article.cover} alt={article.title[locale]} />
+            </figure>
 
             {article.relatedUrl && (
               <div style={{ marginBottom: 24 }}>
@@ -121,6 +127,33 @@ export function ArticlesPage({ slug }: { slug?: string }) {
 
             {article.blocks[locale].map((blk, idx) => {
               if (blk.type === 'h2') return <h2 key={idx}>{blk.text}</h2>;
+              if (blk.type === 'diagram') {
+                return <ArticleDiagram key={idx} id={blk.id} locale={locale} />;
+              }
+              if (blk.type === 'table') {
+                return (
+                  <div key={idx} className="table-wrap">
+                    <table className="prose-table">
+                      <thead>
+                        <tr>
+                          {blk.headers.map((h, hi) => (
+                            <th key={hi}>{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {blk.rows.map((r, ri) => (
+                          <tr key={ri}>
+                            {r.map((cell, ci) => (
+                              <td key={ci}>{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
               if (blk.type === 'quote') {
                 return (
                   <blockquote key={idx} className="press-quote" style={{ margin: '20px 0' }}>
@@ -220,25 +253,37 @@ export function ArticlesPage({ slug }: { slug?: string }) {
                     {locale === 'ar' ? 'مقالات ذات صلة' : 'Related Articles'}
                   </h2>
                 </div>
-                <div className="rows">
+                <div className="article-grid">
                   {related.map((rel) => (
                     <a
                       key={rel.slug}
                       href={`/articles/${rel.slug}`}
-                      className="row"
+                      className="article-card"
                       onClick={(e) => {
                         e.preventDefault();
                         navigate(`/articles/${rel.slug}`);
                       }}
                     >
-                      <div className="row__main">
-                        <span className="row__title">{rel.title[locale]}</span>
-                        <span className="row__sub">{rel.excerpt[locale]}</span>
+                      <div className="article-card__cover">
+                        <img src={rel.cover} alt={rel.title[locale]} loading="lazy" />
                       </div>
-                      <span className="row__meta">
-                        <Calendar size={12} aria-hidden="true" />
-                        <span>{rel.dateLabel[locale]}</span>
-                      </span>
+                      <div className="article-card__body">
+                        <span className="badge badge--brass" style={{ alignSelf: 'flex-start' }}>
+                          {rel.categoryLabel[locale]}
+                        </span>
+                        <h3 className="article-card__title">{rel.title[locale]}</h3>
+                        <p className="article-card__excerpt">{rel.excerpt[locale]}</p>
+                        <div className="article-card__foot">
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                            <Calendar size={12} aria-hidden="true" />
+                            <span>{rel.dateLabel[locale]}</span>
+                          </span>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                            <Clock size={12} aria-hidden="true" />
+                            <span>{rel.readTime[locale]}</span>
+                          </span>
+                        </div>
+                      </div>
                     </a>
                   ))}
                 </div>
@@ -295,7 +340,7 @@ export function ArticlesPage({ slug }: { slug?: string }) {
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 14,
-            marginBottom: 22,
+            marginBottom: 24,
           }}
         >
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -362,28 +407,37 @@ export function ArticlesPage({ slug }: { slug?: string }) {
           </div>
         </div>
 
-        <div className="rows">
+        <div className="article-grid">
           {filtered.map((art) => (
             <a
               key={art.slug}
               href={`/articles/${art.slug}`}
-              className="row"
+              className="article-card"
               onClick={(e) => {
                 e.preventDefault();
                 navigate(`/articles/${art.slug}`);
               }}
             >
-              <div className="row__main">
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                  <span className="badge badge--brass">{art.categoryLabel[locale]}</span>
-                  <span className="row__title">{art.title[locale]}</span>
-                </div>
-                <span className="row__sub">{art.excerpt[locale]}</span>
+              <div className="article-card__cover">
+                <img src={art.cover} alt={art.title[locale]} loading="lazy" />
               </div>
-              <span className="row__meta">
-                <Calendar size={12} aria-hidden="true" />
-                <span>{art.dateLabel[locale]}</span>
-              </span>
+              <div className="article-card__body">
+                <span className="badge badge--brass" style={{ alignSelf: 'flex-start' }}>
+                  {art.categoryLabel[locale]}
+                </span>
+                <h2 className="article-card__title">{art.title[locale]}</h2>
+                <p className="article-card__excerpt">{art.excerpt[locale]}</p>
+                <div className="article-card__foot">
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                    <Calendar size={12} aria-hidden="true" />
+                    <span>{art.dateLabel[locale]}</span>
+                  </span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                    <Clock size={12} aria-hidden="true" />
+                    <span>{art.readTime[locale]}</span>
+                  </span>
+                </div>
+              </div>
             </a>
           ))}
         </div>

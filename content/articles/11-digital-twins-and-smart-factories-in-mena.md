@@ -10,7 +10,11 @@ excerpt_ar: كيف تحوّل الرؤية الحاسوبية، وإنترنت �
 excerpt_en: How computer vision inspection, industrial IoT, and predictive maintenance help traditional factories cut downtime and boost yield.
 readTime_ar: 5 دقائق قراءة
 readTime_en: 5 min read
+cover: "/assets/articles/cover-fde-engineering.jpg"
 ---
+
+
+[diagram:no-api-erp-bridge]
 
 ## الصناعة هي العمود الفقري
 
@@ -27,6 +31,9 @@ readTime_en: 5 min read
 المصانع اللي تبدأ تدريجياً بتطبيق هذه الأدوات على خط واحد وتقيس العائد الحقيقي، هي اللي هتتصدر التصدير والمنافسة في السنوات الجاية.
 
 ---EN---
+
+
+[diagram:no-api-erp-bridge]
 
 ## Industry Is the Backbone
 

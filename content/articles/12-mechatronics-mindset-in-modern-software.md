@@ -10,7 +10,11 @@ excerpt_ar: ليه دراسة الأنظمة المتكاملة ودوائر ا�
 excerpt_en: Why training in integrated physical control systems gives engineers a real edge when architecting production AI software.
 readTime_ar: 4 دقائق قراءة
 readTime_en: 4 min read
+cover: "/assets/articles/cover-youth-education.jpg"
 ---
+
+
+[diagram:university-to-industry-bridge]
 
 ## البرمجيات والعتاد مش عالمين منفصلين
 
@@ -27,6 +31,9 @@ readTime_en: 4 min read
 ما تعتبرش خلفيتك الهندسية عائق لو دخلت مجال البرمجيات والذكاء الاصطناعي؛ بالعكس، دي ميزة نادرة بتخليك تشوف الصورة الكاملة اللي غيرك ما بياخدش باله منها.
 
 ---EN---
+
+
+[diagram:university-to-industry-bridge]
 
 ## Hardware and Software Share One Discipline
 

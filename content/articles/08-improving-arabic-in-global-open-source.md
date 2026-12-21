@@ -12,7 +12,11 @@ readTime_ar: 4 دقائق قراءة
 readTime_en: 4 min read
 relatedUrl: https://github.com/py-pdf/pypdf/pull/4686
 relatedLabel: py-pdf/pypdf#4686
+cover: "/assets/articles/cover-opensource-docs.jpg"
 ---
+
+
+[diagram:arabic-pdf-pipeline]
 
 ## أزمة متكررة في كل مشروع عربي
 
@@ -30,6 +34,9 @@ relatedLabel: py-pdf/pypdf#4686
 - المصدر المفتوح هو أقوى بطاقة تعريف حقيقية للمهندس العربي في العالم، لأنه إثبات عملي بالكود والاختبارات مش مجرد كلام.
 
 ---EN---
+
+
+[diagram:arabic-pdf-pipeline]
 
 ## A Familiar Arabic Engineering Bottleneck
 
