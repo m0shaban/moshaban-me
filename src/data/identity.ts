@@ -31,24 +31,42 @@ export const IDENTITY = {
   },
 } as const;
 
-export const TRUST_ENTITIES = {
+export const FAQ_ITEMS = {
   ar: [
-    'وزارة الاتصالات وتكنولوجيا المعلومات',
-    'وزارة الشباب والرياضة',
-    'مصلحة الضرائب المصرية',
-    'القوات الجوية المصرية',
-    'نقابة المهندسين بالجيزة',
-    'الأكاديمية الوطنية للتدريب',
-    'مجموعة عمال مصر · إكسون موبيل GESR · IEEE Egypt',
+    {
+      q: 'من هو المهندس محمد شعبان إبراهيم العتماني؟',
+      a: 'مهندس ميكاترونكس وحلول ذكاء اصطناعي تطبيقي من مصر، مؤسس شركة «نسرونكس» (Nisronix) للبرمجيات المخصصة والأنظمة الذكية، ومؤسس مبادرة «تكنو إيجيبت» لتأهيل الشباب، وعضو لجنة بنقابة المهندسين بالجيزة، وله مساهمات مفتوحة المصدر وحضور إعلامي ومؤسسي في ملفات التحول الرقمي.',
+    },
+    {
+      q: 'ما هي مجالات عمل شركة نسرونكس (Nisronix Systems)؟',
+      a: 'تقدم شركة نسرونكس هندسة برمجيات مخصصة وحلول ذكاء اصطناعي للمؤسسات في مصر والخليج، وتشمل وكلاء الصوت وواتساب باللغة العربية، وأتمتة أنظمة الـ ERP والعمليات بدون API، والمنصات المؤسسية المعزولة أوفلاين بالكامل، وأدوات التحليل الرقمي الآمن.',
+    },
+    {
+      q: 'ما هي مبادرة تكنو إيجيبت (Techno Egypt)؟',
+      a: 'مبادرة شبابية أسسها المهندس محمد شعبان العتماني لربط طلاب الجامعات والخريجين بمتطلبات سوق التكنولوجيا الحديث في البرمجة والذكاء الاصطناعي والأمن السيبراني وريادة الأعمال، عبر ورش وفعاليات تطبيقية بالشراكة مع IEEE وخبراء من أكثر من 20 جامعة مصرية.',
+    },
+    {
+      q: 'كيف يمكن التواصل للدعوات الإعلامية أو المؤتمرات أو مشاريع الشركات؟',
+      a: 'يمكن التواصل مباشرة عبر صفحة المكتب الإعلامي على moshaban.me/press، أو عبر البريد الرسمي m.shaban@nisronix.com لطلبات اللقاءات التلفزيونية والندوات، أو زيارة nisronix.com للاستشارات ومشاريع البرمجيات والذكاء الاصطناعي للشركات.',
+    },
   ],
   en: [
-    'Ministry of Communications & IT',
-    'Ministry of Youth & Sports',
-    'Egyptian Tax Authority',
-    'Egyptian Air Force',
-    'Giza Syndicate of Engineers',
-    'National Training Academy',
-    'OMC Group · ExxonMobil GESR · IEEE Egypt',
+    {
+      q: 'Who is Eng. Mohamed Shaban Ibrahim El-Atmani?',
+      a: 'Eng. Mohamed Shaban Ibrahim El-Atmani is an Egyptian Mechatronics and Applied AI Engineer, Founder of Nisronix Systems for custom software and enterprise AI, Founder of the Techno Egypt youth initiative, and a committee member at the Giza Syndicate of Engineers.',
+    },
+    {
+      q: 'What does Nisronix Systems build?',
+      a: 'Nisronix Systems engineers custom enterprise software and AI solutions for Egypt and the GCC, including Arabic AI voice and WhatsApp agents, no-API ERP workflow automation, 100%-offline enterprise AI platforms, and digital forensics tooling.',
+    },
+    {
+      q: 'What is the Techno Egypt Initiative?',
+      a: 'Techno Egypt is a youth technical initiative founded by Eng. Mohamed Shaban El-Atmani to bridge university education and modern industry in AI, engineering, cybersecurity, and entrepreneurship, running workshops with IEEE and 45+ experts across 20+ Egyptian universities.',
+    },
+    {
+      q: 'How can media outlets, event organizers, or enterprises get in touch?',
+      a: 'Press teams, conference organizers, and enterprises can reach out through moshaban.me/press or directly via m.shaban@nisronix.com for interviews and speaking engagements, or via nisronix.com for enterprise software and AI projects.',
+    },
   ],
 } as const;
 
@@ -296,7 +314,8 @@ export const SITE_COPY = {
       portraitSub: 'الجيزة، مصر · مهندس ميكاترونكس وذكاء اصطناعي',
     },
     home: {
-      trustLabel: 'محطات ومؤسسات وبرامج',
+      dispatchLabel: 'أحدث مقال منشور',
+      dispatchCta: 'قراءة المقال',
       dimsKicker: 'الصورة الكاملة',
       dimsTitle: 'ثلاثة مسارات بتكمّل بعضها',
       dims: [
@@ -433,7 +452,8 @@ export const SITE_COPY = {
       portraitSub: 'Giza, Egypt · Mechatronics & Applied AI Engineer',
     },
     home: {
-      trustLabel: 'Institutions, Programs & Recognitions',
+      dispatchLabel: 'Latest Essay',
+      dispatchCta: 'Read essay',
       dimsKicker: 'Full Picture',
       dimsTitle: 'Three Connected Tracks',
       dims: [

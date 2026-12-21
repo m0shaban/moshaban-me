@@ -1,5 +1,17 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Rss, Search } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Calendar,
+  Check,
+  Clock,
+  Copy,
+  Rss,
+  Search,
+  Share2,
+} from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { getSiteCopy } from '@/data/identity';
 import {
@@ -10,6 +22,8 @@ import {
   getRelatedArticles,
   type ArticleCategory,
 } from '@/lib/articles';
+import { ReadingProgress, Reveal } from '@/components/Motion';
+import { AuthorSignature } from '@/components/AuthorSignature';
 
 const CATEGORIES: Array<'all' | ArticleCategory> = [
   'all',
@@ -36,7 +50,7 @@ export function ArticlesPage({ slug }: { slug?: string }) {
       return (
         <main className="main">
           <button type="button" className="section-more" onClick={() => navigate('/articles')}>
-            <BackIcon size={14} />
+            <BackIcon size={14} aria-hidden="true" />
             <span>{copy.articles.back}</span>
           </button>
           <h1 className="page-title" style={{ marginTop: 18 }}>
@@ -58,150 +72,181 @@ export function ArticlesPage({ slug }: { slug?: string }) {
     };
 
     return (
-      <main className="main">
-        <button
-          type="button"
-          className="section-more"
-          onClick={() => navigate('/articles')}
-          style={{ marginBottom: 22 }}
-        >
-          <BackIcon size={14} />
-          <span>{copy.articles.back}</span>
-        </button>
+      <>
+        <ReadingProgress />
+        <main className="main">
+          <button
+            type="button"
+            className="section-more"
+            onClick={() => navigate('/articles')}
+            style={{ marginBottom: 22 }}
+          >
+            <BackIcon size={14} aria-hidden="true" />
+            <span>{copy.articles.back}</span>
+          </button>
 
-        <article className="prose">
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
-            <span className="badge badge--brass">{article.categoryLabel[locale]}</span>
-            <span className="badge">{article.dateLabel[locale]}</span>
-            <span className="badge">{article.readTime[locale]}</span>
-          </div>
+          <article className="prose">
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+              <span className="badge badge--brass">{article.categoryLabel[locale]}</span>
+              <span className="badge" style={{ gap: 5 }}>
+                <Calendar size={11} aria-hidden="true" />
+                <span>{article.dateLabel[locale]}</span>
+              </span>
+              <span className="badge" style={{ gap: 5 }}>
+                <Clock size={11} aria-hidden="true" />
+                <span>{article.readTime[locale]}</span>
+              </span>
+            </div>
 
-          <h1 className="page-title">{article.title[locale]}</h1>
-          <p className="page-lede" style={{ marginBottom: 24 }}>
-            {article.excerpt[locale]}
-          </p>
+            <h1 className="page-title">{article.title[locale]}</h1>
+            <p className="page-lede" style={{ marginBottom: 24 }}>
+              {article.excerpt[locale]}
+            </p>
 
-          {article.relatedUrl && (
-            <div style={{ marginBottom: 24 }}>
+            {article.relatedUrl && (
+              <div style={{ marginBottom: 24 }}>
+                <a
+                  href={article.relatedUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="section-more"
+                >
+                  <span>
+                    {copy.articles.related}: {article.relatedLabel || article.relatedUrl}
+                  </span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            )}
+
+            {article.blocks[locale].map((blk, idx) => {
+              if (blk.type === 'h2') return <h2 key={idx}>{blk.text}</h2>;
+              if (blk.type === 'quote') {
+                return (
+                  <blockquote key={idx} className="press-quote" style={{ margin: '20px 0' }}>
+                    {blk.text}
+                  </blockquote>
+                );
+              }
+              if (blk.type === 'ul') {
+                return (
+                  <ul key={idx} className="card__list" style={{ marginBottom: 18, fontSize: 15.5 }}>
+                    {blk.items.map((item, j) => (
+                      <li key={j}>{item}</li>
+                    ))}
+                  </ul>
+                );
+              }
+              return <p key={idx}>{blk.text}</p>;
+            })}
+
+            {/* ── Clean Share Bar ──────────────────────────────────────── */}
+            <div
+              style={{
+                marginTop: 40,
+                paddingTop: 20,
+                borderTop: '1px solid var(--border)',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: 8,
+              }}
+            >
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                  color: 'var(--ink-subtle)',
+                  marginInlineEnd: 4,
+                }}
+              >
+                <Share2 size={13} aria-hidden="true" />
+                <span>{locale === 'ar' ? 'مشاركة:' : 'Share:'}</span>
+              </span>
+              <button type="button" className="ctrl-btn" onClick={handleCopy}>
+                {copiedLink ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                <span>
+                  {copiedLink
+                    ? locale === 'ar'
+                      ? 'تم نسخ الرابط'
+                      : 'Link copied'
+                    : locale === 'ar'
+                      ? 'نسخ رابط المقال'
+                      : 'Copy link'}
+                </span>
+              </button>
               <a
-                href={article.relatedUrl}
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrlEnc}`}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="section-more"
+                className="ctrl-btn"
               >
-                <span>
-                  {copy.articles.related}: {article.relatedLabel || article.relatedUrl}
-                </span>
-                <ArrowUpRight size={14} />
+                <span>LinkedIn</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <a
+                href={`https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrlEnc}`}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="ctrl-btn"
+              >
+                <span>X</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <a
+                href={`https://wa.me/?text=${shareTitle}%20${shareUrlEnc}`}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="ctrl-btn"
+              >
+                <span>WhatsApp</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
               </a>
             </div>
-          )}
 
-          {article.blocks[locale].map((blk, idx) => {
-            if (blk.type === 'h2') return <h2 key={idx}>{blk.text}</h2>;
-            if (blk.type === 'quote') {
-              return (
-                <blockquote key={idx} className="press-quote" style={{ margin: '20px 0' }}>
-                  {blk.text}
-                </blockquote>
-              );
-            }
-            if (blk.type === 'ul') {
-              return (
-                <ul key={idx} className="card__list" style={{ marginBottom: 18, fontSize: 15.5 }}>
-                  {blk.items.map((item, j) => (
-                    <li key={j}>{item}</li>
+            {/* ── Author Signature Card with Editorial Ink Portrait ────── */}
+            <AuthorSignature />
+          </article>
+
+          {/* ── Internal SEO Cross-Links (Related Articles) ────────────── */}
+          {related.length > 0 && (
+            <Reveal>
+              <section className="section">
+                <div className="section-header">
+                  <h2 className="section-title">
+                    {locale === 'ar' ? 'مقالات ذات صلة' : 'Related Articles'}
+                  </h2>
+                </div>
+                <div className="rows">
+                  {related.map((rel) => (
+                    <a
+                      key={rel.slug}
+                      href={`/articles/${rel.slug}`}
+                      className="row"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate(`/articles/${rel.slug}`);
+                      }}
+                    >
+                      <div className="row__main">
+                        <span className="row__title">{rel.title[locale]}</span>
+                        <span className="row__sub">{rel.excerpt[locale]}</span>
+                      </div>
+                      <span className="row__meta">
+                        <Calendar size={12} aria-hidden="true" />
+                        <span>{rel.dateLabel[locale]}</span>
+                      </span>
+                    </a>
                   ))}
-                </ul>
-              );
-            }
-            return <p key={idx}>{blk.text}</p>;
-          })}
-
-          {/* ── Clean Share Bar ──────────────────────────────────────── */}
-          <div
-            style={{
-              marginTop: 40,
-              paddingTop: 20,
-              borderTop: '1px solid var(--border)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              gap: 8,
-            }}
-          >
-            <button type="button" className="ctrl-btn" onClick={handleCopy}>
-              {copiedLink ? <Check size={14} /> : <Copy size={14} />}
-              <span>
-                {copiedLink
-                  ? locale === 'ar'
-                    ? 'تم نسخ الرابط'
-                    : 'Link copied'
-                  : locale === 'ar'
-                    ? 'نسخ رابط المقال'
-                    : 'Copy article link'}
-              </span>
-            </button>
-            <a
-              href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrlEnc}`}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="ctrl-btn"
-            >
-              <span>LinkedIn</span>
-              <ArrowUpRight size={13} />
-            </a>
-            <a
-              href={`https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrlEnc}`}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="ctrl-btn"
-            >
-              <span>X</span>
-              <ArrowUpRight size={13} />
-            </a>
-            <a
-              href={`https://wa.me/?text=${shareTitle}%20${shareUrlEnc}`}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="ctrl-btn"
-            >
-              <span>WhatsApp</span>
-              <ArrowUpRight size={13} />
-            </a>
-          </div>
-        </article>
-
-        {/* ── Internal SEO Cross-Links (Related Articles) ────────────── */}
-        {related.length > 0 && (
-          <section className="section">
-            <div className="section-header">
-              <h2 className="section-title">
-                {locale === 'ar' ? 'مقالات ذات صلة' : 'Related Articles'}
-              </h2>
-            </div>
-            <div className="rows">
-              {related.map((rel) => (
-                <a
-                  key={rel.slug}
-                  href={`/articles/${rel.slug}`}
-                  className="row"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate(`/articles/${rel.slug}`);
-                  }}
-                >
-                  <div className="row__main">
-                    <span className="row__title">{rel.title[locale]}</span>
-                    <span className="row__sub">{rel.excerpt[locale]}</span>
-                  </div>
-                  <span className="row__meta">{rel.dateLabel[locale]}</span>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
-      </main>
+                </div>
+              </section>
+            </Reveal>
+          )}
+        </main>
+      </>
     );
   }
 
@@ -228,9 +273,12 @@ export function ArticlesPage({ slug }: { slug?: string }) {
             gap: 12,
           }}
         >
-          <span className="section-kicker">{copy.articles.kicker}</span>
+          <span className="section-kicker">
+            <BookOpen size={13} strokeWidth={1.8} aria-hidden="true" />
+            <span>{copy.articles.kicker}</span>
+          </span>
           <a href="/rss.xml" target="_blank" rel="noreferrer noopener" className="ctrl-btn">
-            <Rss size={14} />
+            <Rss size={14} aria-hidden="true" />
             <span>RSS</span>
           </a>
         </div>
@@ -294,12 +342,13 @@ export function ArticlesPage({ slug }: { slug?: string }) {
               minWidth: 220,
             }}
           >
-            <Search size={14} style={{ color: 'var(--ink-subtle)' }} />
+            <Search size={14} style={{ color: 'var(--ink-subtle)' }} aria-hidden="true" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={locale === 'ar' ? 'ابحث في المقالات...' : 'Search articles...'}
+              aria-label={locale === 'ar' ? 'ابحث في المقالات' : 'Search articles'}
               style={{
                 border: 'none',
                 background: 'transparent',
@@ -331,7 +380,10 @@ export function ArticlesPage({ slug }: { slug?: string }) {
                 </div>
                 <span className="row__sub">{art.excerpt[locale]}</span>
               </div>
-              <span className="row__meta">{art.dateLabel[locale]}</span>
+              <span className="row__meta">
+                <Calendar size={12} aria-hidden="true" />
+                <span>{art.dateLabel[locale]}</span>
+              </span>
             </a>
           ))}
         </div>

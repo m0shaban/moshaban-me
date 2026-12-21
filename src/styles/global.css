@@ -95,21 +95,23 @@ img {
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+  transition: transform 220ms var(--ease-expo);
+}
+
+.identity-mark:hover {
+  transform: translateY(-1px);
 }
 
 .identity-mark__monogram {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--brass-border);
-  background-color: var(--brass-soft);
-  color: var(--brass);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-ar-serif);
-  font-size: 16px;
-  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform 240ms var(--ease-expo);
+}
+
+.identity-mark:hover .identity-mark__monogram {
+  transform: scale(1.04);
 }
 
 .identity-mark__text {
@@ -204,7 +206,13 @@ html[lang='en'] .nav__link {
   padding: 8px 16px;
   gap: 4px;
   overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   background-color: var(--bg);
+}
+
+.mobile-nav::-webkit-scrollbar {
+  display: none;
 }
 
 /* ── Main Containers ──────────────────────────────────────────────────── */
@@ -377,11 +385,18 @@ html[lang='en'] .hero__quote p {
   color: var(--bg);
   font-size: 14px;
   font-weight: 600;
-  transition: opacity 150ms var(--ease);
+  transition: transform 200ms var(--ease-expo), opacity 180ms var(--ease), box-shadow 200ms var(--ease);
 }
 
 .btn-primary:hover {
-  opacity: 0.88;
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(0);
 }
 
 .btn-secondary {
@@ -395,12 +410,13 @@ html[lang='en'] .hero__quote p {
   color: var(--ink);
   font-size: 14px;
   font-weight: 600;
-  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+  transition: transform 200ms var(--ease-expo), border-color 180ms var(--ease), background-color 180ms var(--ease);
 }
 
 .btn-secondary:hover {
   border-color: var(--brass-border);
   background-color: var(--bg-subtle);
+  transform: translateY(-1px);
 }
 
 .portrait-frame {
@@ -409,6 +425,13 @@ html[lang='en'] .hero__quote p {
   background-color: var(--bg-surface);
   padding: 10px;
   box-shadow: var(--shadow-card);
+  transition: transform 320ms var(--ease-expo), border-color 240ms var(--ease), box-shadow 320ms var(--ease);
+}
+
+.portrait-frame:hover {
+  transform: translateY(-3px);
+  border-color: var(--brass-border);
+  box-shadow: var(--shadow-hover);
 }
 
 .portrait-frame img {
@@ -433,31 +456,76 @@ html[lang='en'] .hero__quote p {
   font-size: 13px;
 }
 
-/* ── Institutional Trust Ribbon ───────────────────────────────────────── */
-.trust-ribbon {
-  margin-top: 42px;
-  padding: 18px 20px;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background-color: var(--bg-subtle);
+/* ── Featured Dispatch Bar (Replaces Legacy Institution Ticker) ───────── */
+.dispatch-bar {
+  margin-top: 40px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 220ms var(--ease-expo), border-color 180ms var(--ease), box-shadow 220ms var(--ease);
 }
 
-.trust-ribbon__label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--brass);
+.dispatch-bar:hover {
+  transform: translateY(-2px);
+  border-color: var(--brass-border);
+  box-shadow: var(--shadow-hover);
 }
 
-.trust-ribbon__items {
+.dispatch-bar__main {
   display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  font-size: 13.5px;
+}
+
+.dispatch-bar__title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dispatch-bar__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--ink-secondary);
+  color: var(--brass);
+  flex-shrink: 0;
+}
+
+/* ── Refined Icon Chips & Editorial Cards ─────────────────────────────── */
+.icon-chip {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brass-border);
+  background-color: var(--brass-soft);
+  color: var(--brass);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 240ms var(--ease-expo), background-color 200ms var(--ease);
+}
+
+.card:hover .icon-chip {
+  transform: scale(1.06);
+}
+
+.card__head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 2px;
 }
 
 /* ── Grids & Editorial Cards ──────────────────────────────────────────── */
@@ -474,6 +542,7 @@ html[lang='en'] .hero__quote p {
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -482,11 +551,13 @@ html[lang='en'] .hero__quote p {
   border: 1px solid var(--border);
   background-color: var(--bg-surface);
   box-shadow: var(--shadow-card);
-  transition: border-color 150ms var(--ease);
+  transition: transform 260ms var(--ease-expo), border-color 180ms var(--ease), box-shadow 260ms var(--ease);
 }
 
 .card:hover {
+  transform: translateY(-3px);
   border-color: var(--brass-border);
+  box-shadow: var(--shadow-hover);
 }
 
 .card__num {
@@ -552,11 +623,13 @@ html[lang='en'] .hero__quote p {
   box-shadow: var(--shadow-card);
   text-align: start;
   padding: 0;
-  transition: border-color 150ms var(--ease);
+  transition: transform 260ms var(--ease-expo), border-color 180ms var(--ease), box-shadow 260ms var(--ease);
 }
 
 .media-card:hover {
+  transform: translateY(-3px);
   border-color: var(--brass-border);
+  box-shadow: var(--shadow-hover);
 }
 
 .media-card__frame {
@@ -572,6 +645,11 @@ html[lang='en'] .hero__quote p {
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
+  transition: transform 420ms var(--ease-expo);
+}
+
+.media-card:hover .media-card__frame img {
+  transform: scale(1.035);
 }
 
 .media-card__frame iframe {
@@ -798,6 +876,168 @@ html[lang='en'] .hero__quote p {
   color: var(--brass);
 }
 
+/* ── Author Signature Card (Editorial Ink Portrait) ───────────────────── */
+.author-card {
+  margin-top: 40px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.author-card__avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--brass-border);
+  background-color: #faf9f6;
+  flex-shrink: 0;
+}
+
+.author-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.author-card__name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.author-card__bio {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.author-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+/* ── AEO Frequently Asked Questions ───────────────────────────────────── */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  padding: 18px 20px;
+  transition: border-color 180ms var(--ease);
+}
+
+.faq-item:hover {
+  border-color: var(--brass-border);
+}
+
+.faq-item__q {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.faq-item__a {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--ink-muted);
+}
+
+/* ── Reading Progress & Motion Choreography ───────────────────────────── */
+.reading-progress {
+  position: fixed;
+  top: 68px;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 45;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.reading-progress__bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--brass-strong), var(--brass));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+html[dir='rtl'] .reading-progress__bar {
+  transform-origin: right center;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn 320ms var(--ease-expo) both;
+}
+
+/* SEO-safe reveal: visible by default unless JS enables motion on <html> */
+.js-motion .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-expo), transform 420ms var(--ease-expo);
+  will-change: opacity, transform;
+}
+
+.js-motion .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page-enter,
+  .js-motion .reveal {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .card:hover,
+  .media-card:hover,
+  .portrait-frame:hover,
+  .dispatch-bar:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none !important;
+  }
+}
+
 /* ── Responsive ───────────────────────────────────────────────────────── */
 @media (max-width: 860px) {
   .nav {
@@ -825,6 +1065,20 @@ html[lang='en'] .hero__quote p {
   .row {
     flex-direction: column;
     gap: 6px;
+  }
+
+  .dispatch-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .author-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reading-progress {
+    top: 112px;
   }
 
   .main {

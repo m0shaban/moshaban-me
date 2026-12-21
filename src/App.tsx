@@ -16,13 +16,17 @@ function SiteRouter() {
   const copy = getSiteCopy(locale);
 
   useEffect(() => {
+    document.documentElement.classList.add('js-motion');
+  }, []);
+
+  useEffect(() => {
     const base = `${IDENTITY.fullName[locale]} | moshaban.me`;
-    if (pathname === '/biography') document.title = `${copy.nav.biography} — ${base}`;
-    else if (pathname === '/vision') document.title = `${copy.nav.vision} — ${base}`;
-    else if (pathname === '/initiatives') document.title = `${copy.nav.initiatives} — ${base}`;
-    else if (pathname === '/media') document.title = `${copy.nav.media} — ${base}`;
-    else if (pathname.startsWith('/articles')) document.title = `${copy.nav.articles} — ${base}`;
-    else if (pathname === '/press') document.title = `${copy.nav.press} — ${base}`;
+    if (pathname === '/biography') document.title = `${copy.nav.biography} | ${base}`;
+    else if (pathname === '/vision') document.title = `${copy.nav.vision} | ${base}`;
+    else if (pathname === '/initiatives') document.title = `${copy.nav.initiatives} | ${base}`;
+    else if (pathname === '/media') document.title = `${copy.nav.media} | ${base}`;
+    else if (pathname.startsWith('/articles')) document.title = `${copy.nav.articles} | ${base}`;
+    else if (pathname === '/press') document.title = `${copy.nav.press} | ${base}`;
     else document.title = base;
   }, [copy.nav, locale, pathname]);
 
@@ -43,7 +47,9 @@ function SiteRouter() {
   return (
     <div className="shell">
       <Header />
-      {renderPage()}
+      <div key={pathname} className="page-enter">
+        {renderPage()}
+      </div>
       <Footer />
     </div>
   );

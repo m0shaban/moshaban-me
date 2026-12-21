@@ -1,6 +1,7 @@
-import { Moon, Sun } from 'lucide-react';
+import { Languages, Moon, Sun } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { getSiteCopy, IDENTITY } from '@/data/identity';
+import { BrandMonogram } from '@/components/BrandMonogram';
 
 const NAV_ITEMS = [
   { path: '/', key: 'home' as const },
@@ -36,7 +37,7 @@ export function Header() {
             }}
           >
             <span className="identity-mark__monogram" aria-hidden="true">
-              {locale === 'ar' ? 'م' : 'MS'}
+              <BrandMonogram size={36} />
             </span>
             <span className="identity-mark__text">
               <span className="identity-mark__name">{IDENTITY.shortName[locale]}</span>
@@ -67,6 +68,7 @@ export function Header() {
               onClick={toggleLocale}
               aria-label="Switch language"
             >
+              <Languages size={14} strokeWidth={1.7} aria-hidden="true" />
               <span>{locale === 'ar' ? 'EN' : 'عربي'}</span>
             </button>
             <button
@@ -76,7 +78,11 @@ export function Header() {
               aria-label="Toggle theme"
               title={theme === 'light' ? 'الوضع الداكن' : 'الوضع النهاري'}
             >
-              {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
+              {theme === 'light' ? (
+                <Moon size={15} strokeWidth={1.7} aria-hidden="true" />
+              ) : (
+                <Sun size={15} strokeWidth={1.7} aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>

@@ -1,13 +1,38 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Building2,
+  Calendar,
+  Clock,
+  Code2,
+  Compass,
+  Film,
+  Globe2,
+  GraduationCap,
+  Landmark,
+  Mail,
+  MapPin,
+  ShieldCheck,
+  Tv,
+  User,
+  Workflow,
+} from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
-import { getSiteCopy, IDENTITY, POLICY_PILLARS, TRUST_ENTITIES } from '@/data/identity';
+import { getSiteCopy, IDENTITY, POLICY_PILLARS } from '@/data/identity';
 import { FIELD_PHOTOS, OFFICIAL_HONORS, TV_APPEARANCES } from '@/data/media';
 import { getPublishedArticles } from '@/lib/articles';
+import { Reveal } from '@/components/Motion';
+
+const DIM_ICONS = [Landmark, Building2, Code2];
+const PILLAR_ICONS = [ShieldCheck, Workflow, GraduationCap, Globe2];
 
 export function HomePage() {
   const { locale, navigate } = useSite();
   const copy = getSiteCopy(locale);
   const DirArrow = locale === 'ar' ? ArrowLeft : ArrowRight;
+  const publishedArticles = getPublishedArticles();
+  const latestArticle = publishedArticles[0];
 
   const mediaHighlights = [
     {
@@ -50,10 +75,13 @@ export function HomePage() {
 
   return (
     <main className="main">
-      {/* ── Statesman Hero ───────────────────────────────────────────── */}
+      {/* ── Editorial Hero ───────────────────────────────────────────── */}
       <section className="hero">
         <div className="hero__content">
-          <span className="section-kicker">{copy.hero.kicker}</span>
+          <span className="section-kicker">
+            <MapPin size={13} strokeWidth={1.8} aria-hidden="true" />
+            <span>{copy.hero.kicker}</span>
+          </span>
           <h1 className="hero__name">{IDENTITY.fullName[locale]}</h1>
           <p className="hero__roles">{copy.hero.roles}</p>
           <p className="hero__summary">{copy.hero.summary}</p>
@@ -72,8 +100,9 @@ export function HomePage() {
                 navigate('/biography');
               }}
             >
+              <User size={15} strokeWidth={1.7} aria-hidden="true" />
               <span>{copy.hero.ctaBio}</span>
-              <DirArrow size={15} />
+              <DirArrow size={15} aria-hidden="true" />
             </a>
 
             <a
@@ -84,6 +113,7 @@ export function HomePage() {
                 navigate('/media');
               }}
             >
+              <Tv size={15} strokeWidth={1.7} aria-hidden="true" />
               <span>{copy.hero.ctaMedia}</span>
             </a>
 
@@ -95,6 +125,7 @@ export function HomePage() {
                 navigate('/press');
               }}
             >
+              <Mail size={15} strokeWidth={1.7} aria-hidden="true" />
               <span>{copy.hero.ctaPress}</span>
             </a>
           </div>
@@ -112,163 +143,223 @@ export function HomePage() {
         </figure>
       </section>
 
-      {/* ── Institutional Trust Ribbon ───────────────────────────────── */}
-      <section className="trust-ribbon" aria-label={copy.home.trustLabel}>
-        <span className="trust-ribbon__label">{copy.home.trustLabel}</span>
-        <div className="trust-ribbon__items">
-          {TRUST_ENTITIES[locale].map((entity) => (
-            <span key={entity}>· {entity}</span>
-          ))}
-        </div>
-      </section>
-
-      {/* ── The 3 Integrated Dimensions (Full-Picture Synthesis) ─────── */}
-      <section className="section">
-        <div className="section-header">
-          <div>
-            <span className="section-kicker">{copy.home.dimsKicker}</span>
-            <h2 className="section-title">{copy.home.dimsTitle}</h2>
-          </div>
-        </div>
-
-        <div className="grid-3">
-          {copy.home.dims.map((dim) => (
-            <article key={dim.num} className="card">
-              <span className="card__num ltr">/{dim.num}</span>
-              <h3 className="card__title">{dim.title}</h3>
-              <p className="card__body">{dim.body}</p>
-              <a
-                href={dim.to}
-                className="section-more"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate(dim.to);
-                }}
-              >
-                <span>{dim.cta}</span>
-                <DirArrow size={14} />
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Four Core Policy & Action Pillars ────────────────────────── */}
-      <section className="section">
-        <div className="section-header">
-          <div>
-            <span className="section-kicker">{copy.home.visionKicker}</span>
-            <h2 className="section-title">{copy.home.visionTitle}</h2>
-          </div>
+      {/* ── Featured Dispatch Strip (Latest Essay) ───────────────────── */}
+      {latestArticle && (
+        <Reveal delay={60}>
           <a
-            href="/vision"
-            className="section-more"
+            href={`/articles/${latestArticle.slug}`}
+            className="dispatch-bar"
             onClick={(e) => {
               e.preventDefault();
-              navigate('/vision');
+              navigate(`/articles/${latestArticle.slug}`);
             }}
           >
-            <span>{copy.home.visionMore}</span>
-            <DirArrow size={14} />
+            <div className="dispatch-bar__main">
+              <span className="badge badge--brass" style={{ gap: 6 }}>
+                <BookOpen size={12} strokeWidth={1.8} aria-hidden="true" />
+                <span>{copy.home.dispatchLabel}</span>
+              </span>
+              <span className="dispatch-bar__title">{latestArticle.title[locale]}</span>
+            </div>
+            <span className="dispatch-bar__meta">
+              <Clock size={13} strokeWidth={1.7} aria-hidden="true" />
+              <span>{latestArticle.readTime[locale]}</span>
+              <DirArrow size={14} aria-hidden="true" />
+            </span>
           </a>
-        </div>
+        </Reveal>
+      )}
 
-        <div className="grid-2">
-          {POLICY_PILLARS.map((pillar) => (
-            <article key={pillar.index} className="card">
-              <span className="card__num ltr">/{pillar.index}</span>
-              <h3 className="card__title">{pillar.title[locale]}</h3>
-              <p className="card__body">{pillar.thesis[locale]}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Verified Media & Official Field Highlights ───────────────── */}
-      <section className="section">
-        <div className="section-header">
-          <div>
-            <span className="section-kicker">{copy.home.mediaKicker}</span>
-            <h2 className="section-title">{copy.home.mediaTitle}</h2>
+      {/* ── The 3 Integrated Dimensions ──────────────────────────────── */}
+      <Reveal>
+        <section className="section">
+          <div className="section-header">
+            <div>
+              <span className="section-kicker">
+                <Compass size={13} strokeWidth={1.8} aria-hidden="true" />
+                <span>{copy.home.dimsKicker}</span>
+              </span>
+              <h2 className="section-title">{copy.home.dimsTitle}</h2>
+            </div>
           </div>
-          <a
-            href="/media"
-            className="section-more"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate('/media');
-            }}
-          >
-            <span>{copy.home.mediaMore}</span>
-            <DirArrow size={14} />
-          </a>
-        </div>
 
-        <div className="grid-3">
-          {mediaHighlights.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className="media-card"
-              onClick={() => navigate('/media')}
-            >
-              <div className="media-card__frame">
-                <img src={item.src} alt={item.title} loading="lazy" />
-              </div>
-              <div className="media-card__body">
-                <h3 className="media-card__title">{item.title}</h3>
-                <span className="media-card__meta">{item.meta}</span>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Recent Writing & Policy Statements ───────────────────────── */}
-      <section className="section">
-        <div className="section-header">
-          <div>
-            <span className="section-kicker">{copy.home.articlesKicker}</span>
-            <h2 className="section-title">{copy.home.articlesTitle}</h2>
+          <div className="grid-3">
+            {copy.home.dims.map((dim, idx) => {
+              const Icon = DIM_ICONS[idx % DIM_ICONS.length];
+              return (
+                <Reveal key={dim.num} delay={idx * 70}>
+                  <article className="card" style={{ height: '100%' }}>
+                    <div className="card__head-row">
+                      <span className="icon-chip" aria-hidden="true">
+                        <Icon size={17} strokeWidth={1.65} />
+                      </span>
+                      <span className="card__num ltr">/{dim.num}</span>
+                    </div>
+                    <h3 className="card__title">{dim.title}</h3>
+                    <p className="card__body">{dim.body}</p>
+                    <a
+                      href={dim.to}
+                      className="section-more"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate(dim.to);
+                      }}
+                    >
+                      <span>{dim.cta}</span>
+                      <DirArrow size={14} aria-hidden="true" />
+                    </a>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
-          <a
-            href="/articles"
-            className="section-more"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate('/articles');
-            }}
-          >
-            <span>{copy.home.articlesMore}</span>
-            <DirArrow size={14} />
-          </a>
-        </div>
+        </section>
+      </Reveal>
 
-        <div className="rows">
-          {getPublishedArticles()
-            .slice(0, 4)
-            .map((art) => (
+      {/* ── Four Core Vision Pillars ─────────────────────────────────── */}
+      <Reveal>
+        <section className="section">
+          <div className="section-header">
+            <div>
+              <span className="section-kicker">
+                <ShieldCheck size={13} strokeWidth={1.8} aria-hidden="true" />
+                <span>{copy.home.visionKicker}</span>
+              </span>
+              <h2 className="section-title">{copy.home.visionTitle}</h2>
+            </div>
             <a
-              key={art.slug}
-              href={`/articles/${art.slug}`}
-              className="row"
+              href="/vision"
+              className="section-more"
               onClick={(e) => {
                 e.preventDefault();
-                navigate(`/articles/${art.slug}`);
+                navigate('/vision');
               }}
             >
-              <div className="row__main">
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                  <span className="badge badge--brass">{art.categoryLabel[locale]}</span>
-                  <span className="row__title">{art.title[locale]}</span>
-                </div>
-                <span className="row__sub">{art.excerpt[locale]}</span>
-              </div>
-              <span className="row__meta">{art.dateLabel[locale]}</span>
+              <span>{copy.home.visionMore}</span>
+              <DirArrow size={14} aria-hidden="true" />
             </a>
-          ))}
-        </div>
-      </section>
+          </div>
+
+          <div className="grid-2">
+            {POLICY_PILLARS.map((pillar, idx) => {
+              const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
+              return (
+                <Reveal key={pillar.index} delay={(idx % 2) * 70}>
+                  <article className="card" style={{ height: '100%' }}>
+                    <div className="card__head-row">
+                      <span className="icon-chip" aria-hidden="true">
+                        <Icon size={17} strokeWidth={1.65} />
+                      </span>
+                      <span className="card__num ltr">/{pillar.index}</span>
+                    </div>
+                    <h3 className="card__title">{pillar.title[locale]}</h3>
+                    <p className="card__body">{pillar.thesis[locale]}</p>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+        </section>
+      </Reveal>
+
+      {/* ── Verified Media & Official Field Highlights ───────────────── */}
+      <Reveal>
+        <section className="section">
+          <div className="section-header">
+            <div>
+              <span className="section-kicker">
+                <Film size={13} strokeWidth={1.8} aria-hidden="true" />
+                <span>{copy.home.mediaKicker}</span>
+              </span>
+              <h2 className="section-title">{copy.home.mediaTitle}</h2>
+            </div>
+            <a
+              href="/media"
+              className="section-more"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/media');
+              }}
+            >
+              <span>{copy.home.mediaMore}</span>
+              <DirArrow size={14} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="grid-3">
+            {mediaHighlights.map((item, idx) => (
+              <Reveal key={item.id} delay={(idx % 3) * 60}>
+                <button
+                  type="button"
+                  className="media-card"
+                  style={{ width: '100%', height: '100%' }}
+                  onClick={() => navigate('/media')}
+                >
+                  <div className="media-card__frame">
+                    <img src={item.src} alt={item.title} loading="lazy" />
+                  </div>
+                  <div className="media-card__body">
+                    <h3 className="media-card__title">{item.title}</h3>
+                    <span className="media-card__meta">{item.meta}</span>
+                  </div>
+                </button>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
+      {/* ── Recent Writing ───────────────────────────────────────────── */}
+      <Reveal>
+        <section className="section">
+          <div className="section-header">
+            <div>
+              <span className="section-kicker">
+                <BookOpen size={13} strokeWidth={1.8} aria-hidden="true" />
+                <span>{copy.home.articlesKicker}</span>
+              </span>
+              <h2 className="section-title">{copy.home.articlesTitle}</h2>
+            </div>
+            <a
+              href="/articles"
+              className="section-more"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/articles');
+              }}
+            >
+              <span>{copy.home.articlesMore}</span>
+              <DirArrow size={14} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="rows">
+            {publishedArticles.slice(0, 4).map((art) => (
+              <a
+                key={art.slug}
+                href={`/articles/${art.slug}`}
+                className="row"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(`/articles/${art.slug}`);
+                }}
+              >
+                <div className="row__main">
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+                    <span className="badge badge--brass">{art.categoryLabel[locale]}</span>
+                    <span className="row__title">{art.title[locale]}</span>
+                  </div>
+                  <span className="row__sub">{art.excerpt[locale]}</span>
+                </div>
+                <span className="row__meta">
+                  <Calendar size={12} strokeWidth={1.7} aria-hidden="true" />
+                  <span>{art.dateLabel[locale]}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </Reveal>
     </main>
   );
 }

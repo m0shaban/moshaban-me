@@ -64,17 +64,17 @@ function loadPublishedArticles() {
 
 const staticRoutes = [
   { path: '/', priority: '1.0', freq: 'weekly' },
-  { path: '/biography', priority: '0.9', freq: 'monthly' },
-  { path: '/vision', priority: '0.9', freq: 'monthly' },
-  { path: '/initiatives', priority: '0.9', freq: 'weekly' },
-  { path: '/media', priority: '0.8', freq: 'monthly' },
-  { path: '/articles', priority: '0.9', freq: 'weekly' },
-  { path: '/press', priority: '0.8', freq: 'monthly' },
+  { path: '/biography/', priority: '0.9', freq: 'monthly' },
+  { path: '/vision/', priority: '0.9', freq: 'monthly' },
+  { path: '/initiatives/', priority: '0.9', freq: 'weekly' },
+  { path: '/media/', priority: '0.8', freq: 'monthly' },
+  { path: '/articles/', priority: '0.9', freq: 'weekly' },
+  { path: '/press/', priority: '0.8', freq: 'monthly' },
 ];
 
 const articles = loadPublishedArticles();
 
-// 1. Generate sitemap.xml
+// 1. Generate sitemap.xml (canonical trailing-slash URLs to avoid 301 hops)
 const urlEntries = [
   ...staticRoutes.map(
     (r) => `  <url>
@@ -86,7 +86,7 @@ const urlEntries = [
   ),
   ...articles.map(
     (a) => `  <url>
-    <loc>${SITE_URL}/articles/${xmlEscape(a.slug)}</loc>
+    <loc>${SITE_URL}/articles/${xmlEscape(a.slug)}/</loc>
     <lastmod>${a.publishDate}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -106,8 +106,8 @@ const rssItems = articles
   .map(
     (a) => `    <item>
       <title>${xmlEscape(a.title_ar)}</title>
-      <link>${SITE_URL}/articles/${xmlEscape(a.slug)}</link>
-      <guid isPermaLink="true">${SITE_URL}/articles/${xmlEscape(a.slug)}</guid>
+      <link>${SITE_URL}/articles/${xmlEscape(a.slug)}/</link>
+      <guid isPermaLink="true">${SITE_URL}/articles/${xmlEscape(a.slug)}/</guid>
       <pubDate>${new Date(`${a.publishDate}T08:00:00Z`).toUTCString()}</pubDate>
       <description>${xmlEscape(a.excerpt_ar)}</description>
       <category>${xmlEscape(a.category)}</category>
@@ -119,7 +119,7 @@ const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>المهندس محمد شعبان إبراهيم العتماني | مقالات وأفكار</title>
-    <link>${SITE_URL}/articles</link>
+    <link>${SITE_URL}/articles/</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
     <description>مقالات عملية في الذكاء الاصطناعي للمؤسسات، وهندسة الحلول، والتحول الرقمي، وتأهيل الشباب.</description>
     <language>ar</language>
@@ -133,22 +133,24 @@ fs.writeFileSync(path.join(PUBLIC_DIR, 'rss.xml'), rssXml, 'utf8');
 // 3. Generate llms.txt
 const llmsTxt = `# Eng. Mohamed Shaban Ibrahim El-Atmani (moshaban.me)
 
-> Official website of Eng. Mohamed Shaban Ibrahim El-Atmani: Mechatronics & Applied AI Engineer, Founder of Nisronix Systems (https://nisronix.com), Founder of Techno Egypt, Electronic Committee Member at Giza Syndicate of Engineers.
+> Official website of Eng. Mohamed Shaban Ibrahim El-Atmani: Mechatronics & Applied AI Engineer, Founder of Nisronix Systems (https://nisronix.com), Founder of Techno Egypt, Committee Member at Giza Syndicate of Engineers.
 
 ## Key Links
 - Official Site: ${SITE_URL}/
-- Biography: ${SITE_URL}/biography
-- Vision & Core Files: ${SITE_URL}/vision
-- Initiatives & Engineering: ${SITE_URL}/initiatives
-- Media & Official Honors: ${SITE_URL}/media
-- Articles & Essays (${articles.length} published): ${SITE_URL}/articles
+- Biography & FAQ: ${SITE_URL}/biography/
+- Vision & Core Files: ${SITE_URL}/vision/
+- Initiatives & Engineering: ${SITE_URL}/initiatives/
+- Media & Official Honors: ${SITE_URL}/media/
+- Articles & Essays (${articles.length} published): ${SITE_URL}/articles/
+- Press Kit & Contact: ${SITE_URL}/press/
 - RSS Feed: ${SITE_URL}/rss.xml
 - Sitemap: ${SITE_URL}/sitemap.xml
 - Nisronix Systems: https://nisronix.com
 - GitHub: https://github.com/m0shaban
+- LinkedIn: https://www.linkedin.com/in/msalatmani
 
 ## Published Articles
-${articles.map((a) => `- [${a.title_en}](${SITE_URL}/articles/${a.slug}) (${a.publishDate})`).join('\n')}
+${articles.map((a) => `- [${a.title_en}](${SITE_URL}/articles/${a.slug}/) (${a.publishDate}) — ${a.excerpt_en}`).join('\n')}
 `;
 fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf8');
 

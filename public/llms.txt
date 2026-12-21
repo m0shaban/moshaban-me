@@ -1,25 +1,27 @@
 # Eng. Mohamed Shaban Ibrahim El-Atmani (moshaban.me)
 
-> Official website of Eng. Mohamed Shaban Ibrahim El-Atmani: Mechatronics & Applied AI Engineer, Founder of Nisronix Systems (https://nisronix.com), Founder of Techno Egypt, Electronic Committee Member at Giza Syndicate of Engineers.
+> Official website of Eng. Mohamed Shaban Ibrahim El-Atmani: Mechatronics & Applied AI Engineer, Founder of Nisronix Systems (https://nisronix.com), Founder of Techno Egypt, Committee Member at Giza Syndicate of Engineers.
 
 ## Key Links
 - Official Site: https://moshaban.me/
-- Biography: https://moshaban.me/biography
-- Vision & Core Files: https://moshaban.me/vision
-- Initiatives & Engineering: https://moshaban.me/initiatives
-- Media & Official Honors: https://moshaban.me/media
-- Articles & Essays (8 published): https://moshaban.me/articles
+- Biography & FAQ: https://moshaban.me/biography/
+- Vision & Core Files: https://moshaban.me/vision/
+- Initiatives & Engineering: https://moshaban.me/initiatives/
+- Media & Official Honors: https://moshaban.me/media/
+- Articles & Essays (8 published): https://moshaban.me/articles/
+- Press Kit & Contact: https://moshaban.me/press/
 - RSS Feed: https://moshaban.me/rss.xml
 - Sitemap: https://moshaban.me/sitemap.xml
 - Nisronix Systems: https://nisronix.com
 - GitHub: https://github.com/m0shaban
+- LinkedIn: https://www.linkedin.com/in/msalatmani
 
 ## Published Articles
-- [Why Technological Mastery Defines National Competitiveness Today](https://moshaban.me/articles/technology-as-measure-of-progress) (2026-12-21)
-- [Why Enterprises and Regulated Sectors Are Moving to Offline AI](https://moshaban.me/articles/sovereign-offline-ai-for-enterprises) (2026-12-20)
-- [What Is a Forward Deployed Engineer (FDE) and Why Enterprises Need One](https://moshaban.me/articles/what-is-forward-deployed-engineering) (2026-12-19)
-- [Closing the Gap Between University Education and Modern Tech Markets](https://moshaban.me/articles/bridging-universities-and-modern-tech-market) (2026-12-18)
-- [Arabic Voice and WhatsApp AI Agents: Transforming Sales and Support](https://moshaban.me/articles/arabic-voice-and-whatsapp-agents-in-business) (2026-12-17)
-- [Automating Legacy ERP and Enterprise Workflows Without Modern APIs](https://moshaban.me/articles/no-api-erp-and-legacy-automation) (2026-12-16)
-- [Real Digital Transformation: Why Offline-First Systems Win Under Pressure](https://moshaban.me/articles/why-offline-first-systems-win-in-the-field) (2026-12-15)
-- [Localizing Technology at the Root: Strengthening Arabic Support in Global Open Source](https://moshaban.me/articles/improving-arabic-in-global-open-source) (2026-12-14)
+- [Why Technological Mastery Defines National Competitiveness Today](https://moshaban.me/articles/technology-as-measure-of-progress/) (2026-12-21) — A practical look at moving from passive consumption of foreign tools to building resilient local systems and protecting institutional data.
+- [Why Enterprises and Regulated Sectors Are Moving to Offline AI](https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/) (2026-12-20) — The practical difference between public cloud AI tools and running private, zero-egress AI platforms inside enterprise walls.
+- [What Is a Forward Deployed Engineer (FDE) and Why Enterprises Need One](https://moshaban.me/articles/what-is-forward-deployed-engineering/) (2026-12-19) — Field lessons on the difference between writing isolated code and embedding inside real operations to ship working systems.
+- [Closing the Gap Between University Education and Modern Tech Markets](https://moshaban.me/articles/bridging-universities-and-modern-tech-market/) (2026-12-18) — Lessons from Techno Egypt and mentoring thousands of students: why applied technology belongs in every university faculty today.
+- [Arabic Voice and WhatsApp AI Agents: Transforming Sales and Support](https://moshaban.me/articles/arabic-voice-and-whatsapp-agents-in-business/) (2026-12-17) — Why rigid legacy chatbots failed, and how dialect-aware Arabic voice and WhatsApp agents tied to live CRM data reshape customer operations.
+- [Automating Legacy ERP and Enterprise Workflows Without Modern APIs](https://moshaban.me/articles/no-api-erp-and-legacy-automation/) (2026-12-16) — Most established factories and enterprises run closed legacy ERPs. How do you introduce AI and automation without tearing down working operations?
+- [Real Digital Transformation: Why Offline-First Systems Win Under Pressure](https://moshaban.me/articles/why-offline-first-systems-win-in-the-field/) (2026-12-15) — Field notes from building inventory, POS, and operational systems for real-world environments that cannot halt when connectivity drops.
+- [Localizing Technology at the Root: Strengthening Arabic Support in Global Open Source](https://moshaban.me/articles/improving-arabic-in-global-open-source/) (2026-12-14) — Why Arab engineers should contribute directly to global open-source libraries rather than settling for broken Arabic text pipelines.

@@ -2,71 +2,71 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>المهندس محمد شعبان إبراهيم العتماني | مقالات وأفكار</title>
-    <link>https://moshaban.me/articles</link>
+    <link>https://moshaban.me/articles/</link>
     <atom:link href="https://moshaban.me/rss.xml" rel="self" type="application/rss+xml" />
     <description>مقالات عملية في الذكاء الاصطناعي للمؤسسات، وهندسة الحلول، والتحول الرقمي، وتأهيل الشباب.</description>
     <language>ar</language>
-    <lastBuildDate>Mon, 21 Dec 2026 18:12:46 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 18:22:41 GMT</lastBuildDate>
     <item>
       <title>لماذا أصبحت التكنولوجيا اليوم هي المعيار الفاصل بين الدول؟</title>
-      <link>https://moshaban.me/articles/technology-as-measure-of-progress</link>
-      <guid isPermaLink="true">https://moshaban.me/articles/technology-as-measure-of-progress</guid>
+      <link>https://moshaban.me/articles/technology-as-measure-of-progress/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/technology-as-measure-of-progress/</guid>
       <pubDate>Mon, 21 Dec 2026 08:00:00 GMT</pubDate>
       <description>قراءة مباشرة في التحول من استهلاك الأدوات التقنية المستوردة إلى امتلاك القدرة على بناء أنظمتنا وحماية بيانات مؤسساتنا.</description>
       <category>policy</category>
     </item>
     <item>
       <title>ليه الشركات الكبرى والبنوك بتتجه للذكاء الاصطناعي الأوفلاين؟</title>
-      <link>https://moshaban.me/articles/sovereign-offline-ai-for-enterprises</link>
-      <guid isPermaLink="true">https://moshaban.me/articles/sovereign-offline-ai-for-enterprises</guid>
+      <link>https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/</guid>
       <pubDate>Sun, 20 Dec 2026 08:00:00 GMT</pubDate>
       <description>الفرق العملي بين استخدام أدوات الذكاء الاصطناعي السحابية العامة وبين تشغيل منظومة خاصة داخل خوادم المؤسسة بدون تسريب أي بيانات.</description>
       <category>enterprise-ai</category>
     </item>
     <item>
       <title>يعني إيه مهندس حلول ميداني (FDE)؟ وليه السوق محتاجه أكتر من المبرمج التقليدي؟</title>
-      <link>https://moshaban.me/articles/what-is-forward-deployed-engineering</link>
-      <guid isPermaLink="true">https://moshaban.me/articles/what-is-forward-deployed-engineering</guid>
+      <link>https://moshaban.me/articles/what-is-forward-deployed-engineering/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/what-is-forward-deployed-engineering/</guid>
       <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
       <description>خلاصة الخبرة الميدانية وموسوعة هندسة الحلول: الفرق بين كتابة كود منعزل وبين النزول لأرض التشغيل لتحويل المشكلة لنظام شغال.</description>
       <category>fde</category>
     </item>
     <item>
       <title>إزاي نقفّل الفجوة بين الدراسة الجامعية وسوق التكنولوجيا الحديث؟</title>
-      <link>https://moshaban.me/articles/bridging-universities-and-modern-tech-market</link>
-      <guid isPermaLink="true">https://moshaban.me/articles/bridging-universities-and-modern-tech-market</guid>
+      <link>https://moshaban.me/articles/bridging-universities-and-modern-tech-market/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/bridging-universities-and-modern-tech-market/</guid>
       <pubDate>Fri, 18 Dec 2026 08:00:00 GMT</pubDate>
       <description>دروس من تجربة مبادرة تكنو إيجيبت والعمل مع آلاف الطلاب: ليه التكنولوجيا النهاردة ضرورية لكل التخصصات مش للمهندسين بس.</description>
       <category>youth</category>
     </item>
     <item>
       <title>وكلاء الصوت وواتساب باللهجة المصرية والخليجية: كيف تغيّر المبيعات وخدمة العملاء؟</title>
-      <link>https://moshaban.me/articles/arabic-voice-and-whatsapp-agents-in-business</link>
-      <guid isPermaLink="true">https://moshaban.me/articles/arabic-voice-and-whatsapp-agents-in-business</guid>
+      <link>https://moshaban.me/articles/arabic-voice-and-whatsapp-agents-in-business/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/arabic-voice-and-whatsapp-agents-in-business/</guid>
       <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
       <description>لماذا فشلت البوتات التقليدية القديمة، وكيف تغيّر الوكلاء الأذكياء باللهجة المحلية والربط المباشر بـ CRM تجربة العميل في مصر والخليج.</description>
       <category>enterprise-ai</category>
     </item>
     <item>
       <title>أتمتة الشركات اللي أنظمتها قديمة بدون API: دروس من أرض المصنع والعمليات</title>
-      <link>https://moshaban.me/articles/no-api-erp-and-legacy-automation</link>
-      <guid isPermaLink="true">https://moshaban.me/articles/no-api-erp-and-legacy-automation</guid>
+      <link>https://moshaban.me/articles/no-api-erp-and-legacy-automation/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/no-api-erp-and-legacy-automation/</guid>
       <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
       <description>أغلب الشركات والمصانع القائمة شغالة بأنظمة ERP قديمة ومقفولة. إزاي بتدخل الأتمتة والذكاء الاصطناعي من غير ما تهد النظام وتوقف الشغل؟</description>
       <category>fde</category>
     </item>
     <item>
       <title>التحول الرقمي الحقيقي: ليه الأنظمة اللي بتشتغل أوفلاين بتكسب وقت الضغط؟</title>
-      <link>https://moshaban.me/articles/why-offline-first-systems-win-in-the-field</link>
-      <guid isPermaLink="true">https://moshaban.me/articles/why-offline-first-systems-win-in-the-field</guid>
+      <link>https://moshaban.me/articles/why-offline-first-systems-win-in-the-field/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/why-offline-first-systems-win-in-the-field/</guid>
       <pubDate>Tue, 15 Dec 2026 08:00:00 GMT</pubDate>
       <description>تجارب ميدانية من بناء أنظمة مخازن ونقاط صرف وتشغيل داخل بيئات حقيقية لا تحتمل التوقف عند انقطاع الإنترنت.</description>
       <category>engineering</category>
     </item>
     <item>
       <title>توطين التكنولوجيا من الجذور: ليه لازم نشارك في تطوير الأدوات العالمية لدعم العربية؟</title>
-      <link>https://moshaban.me/articles/improving-arabic-in-global-open-source</link>
-      <guid isPermaLink="true">https://moshaban.me/articles/improving-arabic-in-global-open-source</guid>
+      <link>https://moshaban.me/articles/improving-arabic-in-global-open-source/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/improving-arabic-in-global-open-source/</guid>
       <pubDate>Mon, 14 Dec 2026 08:00:00 GMT</pubDate>
       <description>لماذا نحتاج كمهندسين عرب أن نساهم مباشرة في المكتبات المفتوحة المصدر العالمية بدلاً من الاكتفاء بشكوى ضعف دعم اللغة العربية فيها.</description>
       <category>engineering</category>

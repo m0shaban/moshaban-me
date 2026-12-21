@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Nisronix Mark">
-  <rect width="512" height="512" fill="#09090B"/>
-  <path fill="#FAFAFA" d="M 121 139 L 299 139 C 324 139 341 153 349 171 L 234 171 L 303 201 L 288 222 L 120 264 C 149 221 178 186 203 171 L 174 171 C 151 171 134 157 121 139 Z"/>
-  <path fill="#FAFAFA" d="M 331 180 L 368 180 C 390 180 397 204 382 238 C 377 221 372 213 363 213 L 302 219 Z"/>
-  <polygon fill="#D4A33A" points="278,180 313,180 304,192"/>
-  <path fill="#FAFAFA" d="M 146 266 L 319 226 L 193 311 Z"/>
-  <path fill="#FAFAFA" d="M 199 318 L 335 229 C 296 270 272 316 252 372 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Mohamed Shaban El-Atmani Personal Monogram">
+  <rect width="64" height="64" rx="12" fill="#0E1116"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="9" fill="none" stroke="#C89B3C" stroke-width="1.5" stroke-opacity="0.72"/>
+  <path d="M16 44V20L27 33L38 20V44" fill="none" stroke="#FAF9F6" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M44.5 23.5C47.5 21.5 51.5 23 51.5 26.5C51.5 30 46 31 44.5 33.5C43 36 44.5 41 49.5 41.5" fill="none" stroke="#D4A33A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="27" cy="43.5" r="2.2" fill="#D4A33A"/>
 </svg>

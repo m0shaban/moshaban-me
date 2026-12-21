@@ -1,5 +1,7 @@
+import { Rss } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { getSiteCopy, IDENTITY } from '@/data/identity';
+import { BrandMonogram } from '@/components/BrandMonogram';
 
 export function Footer() {
   const { locale } = useSite();
@@ -17,7 +19,10 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <span>{copy.footer.rights}</span>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+          <BrandMonogram size={24} />
+          <span>{copy.footer.rights}</span>
+        </div>
         <div className="footer__links ltr">
           {links.map((item) => (
             <a
@@ -29,6 +34,18 @@ export function Footer() {
               {item.label}
             </a>
           ))}
+          <a
+            href="/rss.xml"
+            target="_blank"
+            rel="noreferrer noopener"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+          >
+            <Rss size={12} aria-hidden="true" />
+            <span>RSS</span>
+          </a>
+          <a href="/llms.txt" target="_blank" rel="noreferrer noopener">
+            llms.txt
+          </a>
         </div>
       </div>
     </footer>
