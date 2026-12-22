@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 export interface LightboxEntry {
@@ -18,19 +19,26 @@ interface LightboxProps {
 export function Lightbox({ items, index, closeLabel, onClose, onChange }: LightboxProps) {
   useEffect(() => {
     if (index === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       else if (e.key === 'ArrowRight') onChange((index + 1) % items.length);
       else if (e.key === 'ArrowLeft') onChange((index - 1 + items.length) % items.length);
     };
+
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [index, items.length, onChange, onClose]);
 
-  if (index === null || !items[index]) return null;
+  if (index === null || !items[index] || typeof document === 'undefined') return null;
   const current = items[index];
 
-  return (
+  return createPortal(
     <div
       className="lightbox-backdrop"
       role="dialog"
@@ -45,46 +53,50 @@ export function Lightbox({ items, index, closeLabel, onClose, onChange }: Lightb
           <div>
             <strong>{current.title}</strong>
             {current.subtitle && (
-              <div style={{ fontSize: 12.5, color: '#a1a1aa', marginTop: 2 }}>
+              <div style={{ fontSize: 13, color: '#d4d4d8', marginTop: 4 }}>
                 {current.subtitle}
               </div>
             )}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+            {items.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="ctrl-btn lightbox-ctrl"
+                  onClick={() => onChange((index - 1 + items.length) % items.length)}
+                  aria-label="Previous"
+                >
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+                <span className="mono" style={{ fontSize: 12, color: '#d4d4d8', padding: '0 4px' }}>
+                  {index + 1}/{items.length}
+                </span>
+                <button
+                  type="button"
+                  className="ctrl-btn lightbox-ctrl"
+                  onClick={() => onChange((index + 1) % items.length)}
+                  aria-label="Next"
+                >
+                  <ChevronLeft size={16} aria-hidden="true" />
+                </button>
+              </>
+            )}
             <button
               type="button"
-              className="ctrl-btn"
-              style={{ background: 'transparent', color: '#fafafa', borderColor: 'rgba(255,255,255,0.2)' }}
-              onClick={() => onChange((index - 1 + items.length) % items.length)}
-              aria-label="Previous"
-            >
-              <ChevronRight size={16} />
-            </button>
-            <span className="mono" style={{ fontSize: 12, color: '#a1a1aa', padding: '0 4px' }}>
-              {index + 1}/{items.length}
-            </span>
-            <button
-              type="button"
-              className="ctrl-btn"
-              style={{ background: 'transparent', color: '#fafafa', borderColor: 'rgba(255,255,255,0.2)' }}
-              onClick={() => onChange((index + 1) % items.length)}
-              aria-label="Next"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <button
-              type="button"
-              className="ctrl-btn"
-              style={{ background: 'transparent', color: '#fafafa', borderColor: 'rgba(255,255,255,0.2)' }}
+              className="ctrl-btn lightbox-ctrl"
               onClick={onClose}
               aria-label={closeLabel}
             >
-              <X size={16} />
+              <X size={16} aria-hidden="true" />
             </button>
           </div>
         </div>
-        <img src={current.src} alt={current.title} />
+        <div className="lightbox-stage">
+          <img src={current.src} alt={current.title} />
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0E1116" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#FAF9F6"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="6" fill="none" stroke="#8C5E0E" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <!-- Outer compliance ring -->
+  <circle cx="600" cy="337" r="230" fill="none" stroke="#8C5E0E" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="600" cy="337" r="192" fill="none" stroke="#0E1116" stroke-opacity="0.16" stroke-width="1.5"/>
+  <!-- Balanced geometric architectural scale -->
+  <rect x="593" y="175" width="14" height="310" fill="#0E1116"/>
+  <rect x="510" y="485" width="180" height="22" rx="4" fill="#0E1116"/>
+  <rect x="540" y="472" width="120" height="13" rx="3" fill="#8C5E0E"/>
+  <line x1="360" y1="230" x2="840" y2="230" stroke="#8C5E0E" stroke-width="4"/>
+  <circle cx="600" cy="230" r="14" fill="#D4A33A" stroke="#0E1116" stroke-width="3"/>
+  <!-- Left & Right Vault Pans -->
+  <path d="M385 230 L335 355 H435 Z" fill="none" stroke="#0E1116" stroke-width="2"/>
+  <rect x="330" y="355" width="110" height="44" rx="6" fill="#0E1116"/>
+  <rect x="348" y="372" width="74" height="8" rx="4" fill="#D4A33A"/>
+  <path d="M815 230 L765 355 H865 Z" fill="none" stroke="#0E1116" stroke-width="2"/>
+  <rect x="760" y="355" width="110" height="44" rx="6" fill="#FFFFFF" stroke="#0E1116" stroke-width="2.5"/>
+  <rect x="778" y="372" width="74" height="8" rx="4" fill="#8C5E0E"/>
+</svg>

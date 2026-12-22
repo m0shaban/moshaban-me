@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-20"
 category: fde
 featured: true
-cover: "/assets/articles/cover-sovereign-ai.jpg"
+cover: "/assets/articles/cover-mcp-rbac.svg"
 title_ar: "بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟"
 title_en: "MCP and Enterprise RBAC: Connecting AI to Company Data Without Risk"
 excerpt_ar: "ليه ربط الذكاء الاصطناعي بقواعد بيانات الشركة بدون طبقة صلاحيات واضحة يمثل ثغرة خطيرة، وإزاي بروتوكول MCP بينظّم العلاقة بحدود محكمة."

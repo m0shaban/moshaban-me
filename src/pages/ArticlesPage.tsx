@@ -407,40 +407,64 @@ export function ArticlesPage({ slug }: { slug?: string }) {
           </div>
         </div>
 
-        <div className="article-grid">
-          {filtered.map((art) => (
-            <a
-              key={art.slug}
-              href={`/articles/${art.slug}`}
-              className="article-card"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate(`/articles/${art.slug}`);
+        {filtered.length === 0 ? (
+          <div className="empty-state">
+            <BookOpen size={24} strokeWidth={1.6} style={{ color: 'var(--brass)' }} aria-hidden="true" />
+            <h2 className="article-card__title">
+              {locale === 'ar' ? 'لا توجد مقالات مطابقة لبحثك' : 'No matching articles found'}
+            </h2>
+            <p className="article-card__excerpt" style={{ maxWidth: 420 }}>
+              {locale === 'ar'
+                ? 'جرّب كلمة بحث مختلفة أو اعرض جميع التصنيفات المتاحة.'
+                : 'Try another keyword or reset the category filter to browse all essays.'}
+            </p>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => {
+                setSelectedCategory('all');
+                setQuery('');
               }}
             >
-              <div className="article-card__cover">
-                <img src={art.cover} alt={art.title[locale]} loading="lazy" />
-              </div>
-              <div className="article-card__body">
-                <span className="badge badge--brass" style={{ alignSelf: 'flex-start' }}>
-                  {art.categoryLabel[locale]}
-                </span>
-                <h2 className="article-card__title">{art.title[locale]}</h2>
-                <p className="article-card__excerpt">{art.excerpt[locale]}</p>
-                <div className="article-card__foot">
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                    <Calendar size={12} aria-hidden="true" />
-                    <span>{art.dateLabel[locale]}</span>
-                  </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                    <Clock size={12} aria-hidden="true" />
-                    <span>{art.readTime[locale]}</span>
-                  </span>
+              {locale === 'ar' ? 'عرض جميع المقالات' : 'Show all articles'}
+            </button>
+          </div>
+        ) : (
+          <div className="article-grid">
+            {filtered.map((art) => (
+              <a
+                key={art.slug}
+                href={`/articles/${art.slug}`}
+                className="article-card"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(`/articles/${art.slug}`);
+                }}
+              >
+                <div className="article-card__cover">
+                  <img src={art.cover} alt={art.title[locale]} loading="lazy" />
                 </div>
-              </div>
-            </a>
-          ))}
-        </div>
+                <div className="article-card__body">
+                  <span className="badge badge--brass" style={{ alignSelf: 'flex-start' }}>
+                    {art.categoryLabel[locale]}
+                  </span>
+                  <h2 className="article-card__title">{art.title[locale]}</h2>
+                  <p className="article-card__excerpt">{art.excerpt[locale]}</p>
+                  <div className="article-card__foot">
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <Calendar size={12} aria-hidden="true" />
+                      <span>{art.dateLabel[locale]}</span>
+                    </span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <Clock size={12} aria-hidden="true" />
+                      <span>{art.readTime[locale]}</span>
+                    </span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );

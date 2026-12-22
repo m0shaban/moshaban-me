@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-21"
 category: enterprise-ai
 featured: true
-cover: "/assets/articles/cover-opensource-docs.jpg"
+cover: "/assets/articles/cover-arabic-rag.svg"
 title_ar: "ليه أنظمة البحث الذكي (RAG) بتفشل مع المستندات العربية، وإزاي بنحل المشكلة؟"
 title_en: "Why RAG Systems Fail on Arabic Documents and How to Fix Them"
 excerpt_ar: "السبب الحقيقي وراء فشل أغلب أنظمة الذكاء الاصطناعي في قراءة العقود واللوائح العربية، مع معمارية الحل العملي خطوة بخطوة."

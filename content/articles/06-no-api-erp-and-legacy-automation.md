@@ -12,7 +12,7 @@ readTime_ar: 5 دقائق قراءة
 readTime_en: 5 min read
 relatedUrl: https://nisronix.com
 relatedLabel: Nisronix Systems
-cover: "/assets/articles/cover-voice-automation.jpg"
+cover: "/assets/articles/cover-erp-bridge.svg"
 ---
 
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0E1116" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#FAF9F6"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="6" fill="none" stroke="#8C5E0E" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <!-- External fading disconnected signals -->
+  <g stroke="#0E1116" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="5 9" fill="none">
+    <path d="M120 337 H310"/><path d="M890 337 H1080"/>
+    <circle cx="215" cy="337" r="24"/><circle cx="985" cy="337" r="24"/>
+  </g>
+  <!-- Air-gapped Sovereign Dome -->
+  <circle cx="600" cy="337" r="215" fill="#FFFFFF" stroke="#0E1116" stroke-width="3"/>
+  <circle cx="600" cy="337" r="196" fill="none" stroke="#8C5E0E" stroke-width="2"/>
+  <!-- Core Local Server Stack -->
+  <g stroke="#0E1116" stroke-width="2.5">
+    <rect x="475" y="218" width="250" height="62" rx="8" fill="#0E1116"/>
+    <rect x="475" y="302" width="250" height="62" rx="8" fill="#0E1116"/>
+    <rect x="475" y="386" width="250" height="62" rx="8" fill="#FFFFFF"/>
+  </g>
+  <!-- Brass status indicators -->
+  <g fill="#D4A33A">
+    <circle cx="508" cy="249" r="8"/><rect x="536" y="244" width="155" height="10" rx="5"/>
+    <circle cx="508" cy="333" r="8"/><rect x="536" y="328" width="155" height="10" rx="5"/>
+    <circle cx="508" cy="417" r="8"/><rect x="536" y="412" width="155" height="10" rx="5" fill="#0E1116"/>
+  </g>
+</svg>

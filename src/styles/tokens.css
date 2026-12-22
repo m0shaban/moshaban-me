@@ -1,71 +1,86 @@
 /* ==========================================================================
-   msalatmani.org — Statesman & Technocrat Editorial Design System
-   Default: Daylight Editorial Alabaster (#FAF9F6) + Deep Ink + Sovereign Brass
+   moshaban.me — Official Editorial Design System (Strict 8pt Spatial Grid)
+   Default: Daylight Alabaster (#FAF9F6) + Deep Ink + Sovereign Brass (#9A6B16)
    Toggleable: Obsidian Dark (#09090B) + Brushed Brass (#D4A33A)
+   WCAG 2.2 AA Compliant Contrast Across Both Themes
    ========================================================================== */
 
 :root,
 [data-theme='light'] {
   --bg: #faf9f6;
   --bg-surface: #ffffff;
-  --bg-subtle: #f3f1ec;
-  --bg-hover: #ece9e2;
-  --bg-header: rgba(250, 249, 246, 0.9);
+  --bg-subtle: #f3f0ea;
+  --bg-hover: #eae6dd;
+  --bg-header: rgba(250, 249, 246, 0.92);
 
+  /* High-contrast neutral ink scale (WCAG 2.2 AA/AAA) */
   --ink: #0e1116;
-  --ink-secondary: #2c313a;
-  --ink-muted: #555d6b;
-  --ink-subtle: #6f7785;
+  --ink-secondary: #1f242d;
+  --ink-muted: #3f4654;
+  --ink-subtle: #525a68;
 
-  --brass: #9a6b16;
-  --brass-strong: #7a530d;
-  --brass-soft: rgba(154, 107, 22, 0.09);
-  --brass-border: rgba(154, 107, 22, 0.28);
+  --brass: #8c5e0e;
+  --brass-strong: #6d4707;
+  --brass-soft: rgba(140, 94, 14, 0.08);
+  --brass-border: rgba(140, 94, 14, 0.32);
 
-  --border: rgba(14, 17, 22, 0.1);
-  --border-strong: rgba(14, 17, 22, 0.2);
-  --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04);
-  --shadow-hover: 0 10px 28px -12px rgba(14, 17, 22, 0.14);
+  --border: rgba(14, 17, 22, 0.11);
+  --border-strong: rgba(14, 17, 22, 0.22);
+  --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.05);
+  --shadow-hover: 0 12px 28px -12px rgba(14, 17, 22, 0.16);
   --monogram-bg: #0e1116;
   --monogram-ink: #faf9f6;
 }
 
 [data-theme='dark'] {
   --bg: #09090b;
-  --bg-surface: #111114;
-  --bg-subtle: #16161b;
-  --bg-hover: #1d1d24;
-  --bg-header: rgba(9, 9, 11, 0.88);
+  --bg-surface: #111115;
+  --bg-subtle: #18181e;
+  --bg-hover: #21212a;
+  --bg-header: rgba(9, 9, 11, 0.9);
 
   --ink: #fafafa;
-  --ink-secondary: #d4d4d8;
-  --ink-muted: #a1a1aa;
-  --ink-subtle: #71717a;
+  --ink-secondary: #e4e4e7;
+  --ink-muted: #b4b4bd;
+  --ink-subtle: #8e8e98;
 
   --brass: #d4a33a;
   --brass-strong: #e4b854;
   --brass-soft: rgba(212, 163, 58, 0.12);
-  --brass-border: rgba(212, 163, 58, 0.34);
+  --brass-border: rgba(212, 163, 58, 0.36);
 
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
   --shadow-card: none;
-  --shadow-hover: 0 14px 30px -14px rgba(0, 0, 0, 0.65);
-  --monogram-bg: #16161b;
+  --shadow-hover: 0 16px 32px -14px rgba(0, 0, 0, 0.7);
+  --monogram-bg: #18181e;
   --monogram-ink: #fafafa;
 }
 
 :root {
+  /* Typography */
   --font-ar: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
   --font-ar-serif: 'Amiri', 'IBM Plex Sans Arabic', Georgia, serif;
   --font-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --container: 1060px;
+  /* Strict 8pt Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+
+  /* Layout & Radii */
+  --container: 1120px;
   --prose: 760px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Motion Curves */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }

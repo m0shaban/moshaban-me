@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0E1116" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#FAF9F6"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="6" fill="none" stroke="#8C5E0E" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <!-- Left: fragile dashed prototype cube -->
+  <g fill="none" stroke="#0E1116" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="7 6">
+    <polygon points="270,220 390,160 510,220 390,280"/>
+    <polygon points="270,220 390,280 390,415 270,355"/>
+    <polygon points="510,220 390,280 390,415 510,355"/>
+  </g>
+  <!-- Center divider & bridge arrow -->
+  <line x1="600" y1="115" x2="600" y2="560" stroke="#8C5E0E" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <path d="M535 337 H655" stroke="#8C5E0E" stroke-width="3"/>
+  <polygon points="655,326 678,337 655,348" fill="#8C5E0E"/>
+  <!-- Right: solid load-bearing production architecture -->
+  <g stroke="#0E1116" stroke-width="2.2">
+    <polygon points="710,220 845,152 980,220 845,288" fill="#D4A33A" fill-opacity="0.25"/>
+    <polygon points="710,220 845,288 845,428 710,360" fill="#0E1116"/>
+    <polygon points="980,220 845,288 845,428 980,360" fill="#FFFFFF"/>
+  </g>
+  <!-- Deep structural foundation pillars -->
+  <g fill="#8C5E0E">
+    <rect x="745" y="428" width="28" height="90" rx="3"/>
+    <rect x="831" y="446" width="28" height="72" rx="3"/>
+    <rect x="917" y="428" width="28" height="90" rx="3"/>
+  </g>
+  <line x1="690" y1="518" x2="1000" y2="518" stroke="#0E1116" stroke-width="3"/>
+</svg>

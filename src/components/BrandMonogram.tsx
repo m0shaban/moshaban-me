@@ -4,8 +4,8 @@ interface BrandMonogramProps {
 }
 
 /**
- * Personal geometric architectural monogram for Eng. Mohamed Shaban El-Atmani (MS / م ع).
- * Distinct from the Nisronix Systems eagle mark to separate personal public identity from company brand.
+ * Symmetrical geometric architectural "M" emblem for Eng. Mohamed Shaban El-Atmani.
+ * Built with exact polygonal paths for crisp legibility from 16px favicon to 64px+ header.
  */
 export function BrandMonogram({ size = 36, className = '' }: BrandMonogramProps) {
   return (
@@ -18,44 +18,31 @@ export function BrandMonogram({ size = 36, className = '' }: BrandMonogramProps)
       aria-hidden="true"
     >
       <rect
-        x="2"
-        y="2"
-        width="60"
-        height="60"
+        x="1.5"
+        y="1.5"
+        width="61"
+        height="61"
         rx="11"
         fill="var(--monogram-bg)"
         stroke="var(--brass-border)"
-        strokeWidth="2"
+        strokeWidth="1.75"
       />
       <rect
-        x="6.5"
-        y="6.5"
-        width="51"
-        height="51"
+        x="6"
+        y="6"
+        width="52"
+        height="52"
         rx="7.5"
         fill="none"
         stroke="var(--brass)"
-        strokeOpacity="0.24"
+        strokeOpacity="0.28"
         strokeWidth="1"
       />
-      {/* Architectural M pillar */}
       <path
-        d="M15.5 44V20.5L26.5 33.5L37.5 20.5V44"
-        fill="none"
-        stroke="var(--monogram-ink)"
-        strokeWidth="3.2"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
+        d="M16 45V18H21.5L32 33.2L42.5 18H48V45H43V26.2L32 41.6L21 26.2V45H16Z"
+        fill="var(--monogram-ink)"
       />
-      {/* Sovereign brass S / Ain flourish */}
-      <path
-        d="M44 23.5C47 21.5 51.2 23 51.2 26.6C51.2 30.2 45.6 31.2 44.2 33.8C42.8 36.4 44.4 41.2 49.4 41.6"
-        fill="none"
-        stroke="var(--brass)"
-        strokeWidth="3.1"
-        strokeLinecap="round"
-      />
-      <circle cx="26.5" cy="43.5" r="2.2" fill="var(--brass)" />
+      <rect x="27" y="46.5" width="10" height="3" rx="1.5" fill="var(--brass)" />
     </svg>
   );
 }

@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Mohamed Shaban El-Atmani Personal Monogram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Eng. Mohamed Shaban El-Atmani Monogram">
   <rect width="64" height="64" rx="12" fill="#0E1116"/>
-  <rect x="3.5" y="3.5" width="57" height="57" rx="9" fill="none" stroke="#C89B3C" stroke-width="1.5" stroke-opacity="0.72"/>
-  <path d="M16 44V20L27 33L38 20V44" fill="none" stroke="#FAF9F6" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M44.5 23.5C47.5 21.5 51.5 23 51.5 26.5C51.5 30 46 31 44.5 33.5C43 36 44.5 41 49.5 41.5" fill="none" stroke="#D4A33A" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="27" cy="43.5" r="2.2" fill="#D4A33A"/>
+  <rect x="4" y="4" width="56" height="56" rx="8" fill="none" stroke="#C89B3C" stroke-width="1.5" stroke-opacity="0.72"/>
+  <path d="M16 46V18H21.5L32 33.5L42.5 18H48V46H43V26.2L32 42L21 26.2V46H16Z" fill="#FAF9F6"/>
+  <rect x="28" y="45" width="8" height="3" rx="1.5" fill="#D4A33A"/>
 </svg>

@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-19"
 category: fde
 featured: false
-cover: "/assets/articles/cover-fde-engineering.jpg"
+cover: "/assets/articles/cover-demo-to-prod.svg"
 title_ar: "ليه 80% من تجارب الذكاء الاصطناعي في الشركات بتقف عند الديمو وما بتوصلش للإنتاج؟"
 title_en: "Why 80% of Enterprise AI Demos Never Reach Production"
 excerpt_ar: "الفرق الحقيقي بين عرض تقديمي مبهر في قاعة الاجتماعات ونظام تشغيلي يتحمل ضغط الموظفين والعملاء كل يوم."

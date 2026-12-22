@@ -10,7 +10,7 @@ excerpt_ar: تجارب ميدانية من بناء أنظمة مخازن ونق
 excerpt_en: Field notes from building inventory, POS, and operational systems for real-world environments that cannot halt when connectivity drops.
 readTime_ar: 4 دقائق قراءة
 readTime_en: 4 min read
-cover: "/assets/articles/cover-sovereign-ai.jpg"
+cover: "/assets/articles/cover-offline-field.svg"
 ---
 
 

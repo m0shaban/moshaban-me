@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0E1116" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#FAF9F6"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="6" fill="none" stroke="#8C5E0E" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <!-- Left user nodes -->
+  <g stroke="#0E1116" stroke-width="2" fill="#FFFFFF">
+    <circle cx="240" cy="220" r="34"/><circle cx="240" cy="337" r="34"/><circle cx="240" cy="455" r="34"/>
+  </g>
+  <g fill="#0E1116">
+    <circle cx="240" cy="220" r="10"/><circle cx="240" cy="337" r="10"/><circle cx="240" cy="455" r="10"/>
+  </g>
+  <!-- Horizontal routes into RBAC Shield Gate -->
+  <path d="M274 220 H480 M274 337 H480 M274 455 H480" stroke="#0E1116" stroke-width="2" stroke-dasharray="6 6"/>
+  <!-- Central Sovereign Brass RBAC Gate -->
+  <rect x="480" y="135" width="240" height="405" rx="14" fill="#0E1116"/>
+  <rect x="498" y="153" width="204" height="369" rx="8" fill="none" stroke="#C89B3C" stroke-width="2"/>
+  <circle cx="600" cy="290" r="56" fill="none" stroke="#D4A33A" stroke-width="3"/>
+  <circle cx="600" cy="290" r="22" fill="#D4A33A"/>
+  <path d="M585 338 L600 310 L615 338 L615 412 H585 Z" fill="#FAF9F6"/>
+  <!-- Right scoped data vaults -->
+  <path d="M720 220 H860 M720 337 H860 M720 455 H860" stroke="#8C5E0E" stroke-width="2.5"/>
+  <g stroke="#0E1116" stroke-width="2" fill="#FFFFFF">
+    <rect x="860" y="184" width="130" height="72" rx="6"/>
+    <rect x="860" y="301" width="130" height="72" rx="6" stroke="#8C5E0E" stroke-width="2.5"/>
+    <rect x="860" y="419" width="130" height="72" rx="6"/>
+  </g>
+  <g fill="#8C5E0E">
+    <rect x="884" y="212" width="82" height="8" rx="4"/>
+    <rect x="884" y="329" width="82" height="8" rx="4"/>
+    <rect x="884" y="447" width="82" height="8" rx="4"/>
+  </g>
+</svg>

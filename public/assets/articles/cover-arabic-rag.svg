@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0E1116" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#FAF9F6"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="6" fill="none" stroke="#8C5E0E" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <!-- Structured Index Matrix -->
+  <g stroke="#0E1116" stroke-width="1.8" fill="#FFFFFF">
+    <rect x="210" y="155" width="150" height="90" rx="6"/>
+    <rect x="390" y="155" width="150" height="90" rx="6"/>
+    <rect x="570" y="155" width="150" height="90" rx="6" fill="#0E1116"/>
+    <rect x="750" y="155" width="150" height="90" rx="6"/>
+    <rect x="210" y="275" width="150" height="90" rx="6"/>
+    <rect x="390" y="275" width="150" height="90" rx="6" stroke="#8C5E0E" stroke-width="3"/>
+    <rect x="570" y="275" width="150" height="90" rx="6"/>
+    <rect x="750" y="275" width="150" height="90" rx="6" fill="#0E1116"/>
+    <rect x="210" y="395" width="150" height="90" rx="6"/>
+    <rect x="390" y="395" width="150" height="90" rx="6"/>
+    <rect x="570" y="395" width="150" height="90" rx="6" stroke="#8C5E0E" stroke-width="3"/>
+    <rect x="750" y="395" width="150" height="90" rx="6"/>
+  </g>
+  <!-- Hybrid Precision Search Lens -->
+  <circle cx="645" cy="320" r="135" fill="#D4A33A" fill-opacity="0.14" stroke="#8C5E0E" stroke-width="5"/>
+  <circle cx="645" cy="320" r="115" fill="none" stroke="#0E1116" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <line x1="742" y1="417" x2="865" y2="540" stroke="#0E1116" stroke-width="14" stroke-linecap="round"/>
+  <line x1="742" y1="417" x2="865" y2="540" stroke="#D4A33A" stroke-width="5" stroke-linecap="round"/>
+</svg>

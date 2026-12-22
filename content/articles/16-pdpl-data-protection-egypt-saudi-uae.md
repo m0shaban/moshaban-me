@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-18"
 category: policy
 featured: false
-cover: "/assets/articles/cover-tech-policy.jpg"
+cover: "/assets/articles/cover-pdpl-compliance.svg"
 title_ar: "قوانين حماية البيانات في مصر والسعودية والإمارات (PDPL): إيه معناها عملياً للشركات؟"
 title_en: "Data Protection Laws in Egypt, Saudi Arabia, and the UAE: Practical Meaning for Enterprises"
 excerpt_ar: "قراءة عملية مبسطة لكيفية تأثير تشريعات حماية البيانات الشخصية في المنطقة على قرارات الذكاء الاصطناعي والاستضافة داخل الشركات."
