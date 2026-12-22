@@ -24,11 +24,16 @@ function readInitialTheme(): Theme {
   return saved === 'dark' || saved === 'light' ? saved : 'light';
 }
 
+function normalizePath(p: string): string {
+  const cleaned = p.replace(/\/+$/, '');
+  return cleaned || '/';
+}
+
 export function SiteProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>(readInitialLocale);
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const [pathname, setPathname] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname || '/' : '/',
+    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/',
   );
 
   useEffect(() => {
@@ -52,7 +57,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onPop = () => {
-      setPathname(window.location.pathname || '/');
+      setPathname(normalizePath(window.location.pathname));
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('popstate', onPop);
@@ -70,12 +75,13 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   );
 
   const navigate = useCallback((to: string) => {
-    if (to === window.location.pathname) {
+    const target = normalizePath(to);
+    if (target === normalizePath(window.location.pathname)) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    window.history.pushState({}, '', to);
-    setPathname(to);
+    window.history.pushState({}, '', target);
+    setPathname(target);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
