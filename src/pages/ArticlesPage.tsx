@@ -380,8 +380,8 @@ export function ArticlesPage({ slug }: { slug?: string }) {
               const label =
                 cat === 'all'
                   ? locale === 'ar'
-                    ? `الكل (${published.length})`
-                    : `All (${published.length})`
+                    ? 'الكل'
+                    : 'All'
                   : CATEGORY_LABELS[cat][locale];
               return (
                 <button

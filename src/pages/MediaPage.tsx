@@ -139,9 +139,6 @@ export function MediaPage() {
               <Tv size={19} strokeWidth={1.7} style={{ color: 'var(--brass)' }} aria-hidden="true" />
               <span>{copy.media.tvTitle}</span>
             </h2>
-            <span className="mono" style={{ fontSize: 12.5, color: 'var(--ink-subtle)' }}>
-              {TV_APPEARANCES.length}
-            </span>
           </div>
 
           <div className="grid-2">
@@ -219,9 +216,6 @@ export function MediaPage() {
               <Camera size={19} strokeWidth={1.7} style={{ color: 'var(--brass)' }} aria-hidden="true" />
               <span>{copy.media.photosTitle}</span>
             </h2>
-            <span className="mono" style={{ fontSize: 12.5, color: 'var(--ink-subtle)' }}>
-              {FIELD_PHOTOS.length}
-            </span>
           </div>
 
           <div className="grid-3">
@@ -256,8 +250,8 @@ export function MediaPage() {
               <Award size={19} strokeWidth={1.7} style={{ color: 'var(--brass)' }} aria-hidden="true" />
               <span>
                 {locale === 'ar'
-                  ? `الشهادات والوثائق والدروع الرسمية (${OFFICIAL_HONORS.length})`
-                  : `Official Certificates, Documents & Shields (${OFFICIAL_HONORS.length})`}
+                  ? 'الشهادات والوثائق والدروع الرسمية'
+                  : 'Official Certificates, Documents & Shields'}
               </span>
             </h2>
           </div>
