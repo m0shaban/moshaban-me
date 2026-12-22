@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react';
 import { Languages, Moon, Sun } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { getSiteCopy, IDENTITY } from '@/data/identity';
 import { BrandMonogram } from '@/components/BrandMonogram';
+import { ScrollProgressBar } from '@/components/Motion';
 
 const NAV_ITEMS = [
   { path: '/', key: 'home' as const },
@@ -16,6 +18,14 @@ const NAV_ITEMS = [
 export function Header() {
   const { locale, theme, pathname, navigate, toggleLocale, toggleTheme } = useSite();
   const copy = getSiteCopy(locale);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const isActive = (path: string) => {
     if (path === '/') return pathname === '/';
@@ -26,7 +36,7 @@ export function Header() {
   return (
     <>
       <div className="top-accent" aria-hidden="true" />
-      <header className="header">
+      <header className={`header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="header__inner">
           <a
             href="/"
@@ -102,6 +112,8 @@ export function Header() {
             </a>
           ))}
         </nav>
+
+        <ScrollProgressBar />
       </header>
     </>
   );

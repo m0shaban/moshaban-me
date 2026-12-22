@@ -21,6 +21,7 @@ export function Lightbox({ items, index, closeLabel, onClose, onChange }: Lightb
     if (index === null) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -31,6 +32,7 @@ export function Lightbox({ items, index, closeLabel, onClose, onChange }: Lightb
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
+      window.__lenis?.start();
       window.removeEventListener('keydown', onKey);
     };
   }, [index, items.length, onChange, onClose]);

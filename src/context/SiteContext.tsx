@@ -64,25 +64,47 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+function runViewTransition(fn: () => void) {
+  const doc = document as Document & {
+    startViewTransition?: (cb: () => void) => unknown;
+  };
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && typeof doc.startViewTransition === 'function') {
+    doc.startViewTransition(fn);
+  } else {
+    fn();
+  }
+}
+
   const toggleLocale = useCallback(
-    () => setLocale((prev) => (prev === 'ar' ? 'en' : 'ar')),
+    () => runViewTransition(() => setLocale((prev) => (prev === 'ar' ? 'en' : 'ar'))),
     [],
   );
 
   const toggleTheme = useCallback(
-    () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light')),
+    () => runViewTransition(() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))),
     [],
   );
 
   const navigate = useCallback((to: string) => {
     const target = normalizePath(to);
     if (target === normalizePath(window.location.pathname)) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.__lenis) {
+        window.__lenis.scrollTo(0, { duration: 0.8 });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       return;
     }
-    window.history.pushState({}, '', target);
-    setPathname(target);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    runViewTransition(() => {
+      window.history.pushState({}, '', target);
+      setPathname(target);
+      if (window.__lenis) {
+        window.__lenis.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    });
   }, []);
 
   return (

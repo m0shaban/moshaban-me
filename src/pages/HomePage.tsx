@@ -161,10 +161,12 @@ export function HomePage() {
         </div>
 
         <figure className="portrait-frame" style={{ margin: 0 }}>
-          <img
-            src="/assets/gallery/ms_01.jpg"
-            alt={IDENTITY.fullName[locale]}
-          />
+          <div className="portrait-frame__media">
+            <img
+              src="/assets/gallery/ms_01.jpg"
+              alt={IDENTITY.fullName[locale]}
+            />
+          </div>
           <figcaption className="portrait-frame__caption">
             <strong>{IDENTITY.shortName[locale]}</strong>
             <span>{copy.hero.portraitSub}</span>

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { SiteProvider, useSite } from '@/context/SiteContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -10,14 +10,15 @@ import { MediaPage } from '@/pages/MediaPage';
 import { ArticlesPage } from '@/pages/ArticlesPage';
 import { PressPage } from '@/pages/PressPage';
 import { getSiteCopy, IDENTITY } from '@/data/identity';
+import { usePageChoreography, useSmoothScroll } from '@/components/Motion';
 
 function SiteRouter() {
   const { pathname, locale } = useSite();
   const copy = getSiteCopy(locale);
+  const contentRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    document.documentElement.classList.add('js-motion');
-  }, []);
+  useSmoothScroll(pathname);
+  usePageChoreography(contentRef, `${pathname}:${locale}`);
 
   useEffect(() => {
     const base = `${IDENTITY.fullName[locale]} | moshaban.me`;
@@ -47,7 +48,7 @@ function SiteRouter() {
   return (
     <div className="shell">
       <Header />
-      <div key={pathname} className="page-enter">
+      <div ref={contentRef} key={pathname} className="page-enter">
         {renderPage()}
       </div>
       <Footer />

@@ -12,5 +12,14 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom'],
+          'motion-vendor': ['gsap', 'lenis'],
+          'icons-vendor': ['lucide-react'],
+        },
+      },
+    },
   },
 });
