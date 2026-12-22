@@ -10,6 +10,7 @@ export function Footer() {
   const links = [
     { label: 'nisronix.com', href: IDENTITY.links.nisronix },
     { label: 'LinkedIn', href: IDENTITY.links.linkedin },
+    { label: 'Facebook', href: IDENTITY.links.facebookOfficial },
     { label: 'GitHub', href: IDENTITY.links.github },
     { label: 'YouTube', href: IDENTITY.links.youtube },
     { label: 'PyPI', href: IDENTITY.links.pypi },

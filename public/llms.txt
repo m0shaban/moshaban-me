@@ -8,7 +8,7 @@
 - Vision & Core Files: https://moshaban.me/vision/
 - Initiatives & Engineering: https://moshaban.me/initiatives/
 - Media & Official Honors: https://moshaban.me/media/
-- Articles & Essays (12 published): https://moshaban.me/articles/
+- Articles & Essays (16 published): https://moshaban.me/articles/
 - Press Kit & Contact: https://moshaban.me/press/
 - RSS Feed: https://moshaban.me/rss.xml
 - Sitemap: https://moshaban.me/sitemap.xml
@@ -17,6 +17,10 @@
 - LinkedIn: https://www.linkedin.com/in/msalatmani
 
 ## Published Articles
+- [The Missing Arab Equation: Building Arab Cyber-Physical Systems Through Industrial and AI Integration](https://moshaban.me/articles/arab-cyber-physical-systems-morocco-egypt/) (2026-12-22) — Reflections from the Egyptian-Moroccan Investment Conference on why isolated markets fail, and how combining localized heavy manufacturing with AI software unlocks Arab Cyber-Physical Systems.
+- [Turning Constraints into Leverage: From a Karate Injury, Workshops, and Military Service to Real Systems](https://moshaban.me/articles/from-karate-injury-and-service-to-applied-ai/) (2026-12-22) — Honest lessons from an unconventional engineering journey: turning an athletic injury, factory floor training, and national service into discipline and shipped production systems.
+- [The Pipe Could Shut Off Overnight: Why Foreign API Dependency Is Engineering Suicide](https://moshaban.me/articles/foreign-api-dependency-and-ugly-20-percent/) (2026-12-22) — Why building core operations on foreign cloud APIs is like building a tower on rented land, and why lasting engineering value lives inside the ugly 20%.
+- [Your Factory Cameras Are Dumb If They Only Record Accidents: A 3-Layer Edge AI Architecture for Safety](https://moshaban.me/articles/dumb-cameras-to-edge-ai-industrial-safety/) (2026-12-22) — How to transform passive CCTV cameras into a 3-layer local Edge AI safety loop connected directly to machine PLCs to stop hazards in under two seconds.
 - [Why Technology Has Become the Defining Divide Between Nations](https://moshaban.me/articles/technology-as-measure-of-progress/) (2026-12-21) — A grounded analysis of moving from passive software consumption to owning resilient digital infrastructure, plus five sovereign engineering principles.
 - [Why RAG Systems Fail on Arabic Documents and How to Fix Them](https://moshaban.me/articles/why-rag-fails-on-arabic-documents/) (2026-12-21) — An engineering deep-dive into Arabic RAG failures—Unicode normalization, contextual header injection, Hybrid RRF (k=60), and pre-injection ACL security.
 - [Why Enterprises and Banks Are Moving to Offline-First Sovereign AI](https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/) (2026-12-20) — An engineering breakdown of air-gapped enterprise AI: vLLM vs. Ollama, VRAM and KV Cache budgeting, and zero-egress data protection.

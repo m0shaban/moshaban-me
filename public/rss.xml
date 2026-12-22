@@ -6,7 +6,39 @@
     <atom:link href="https://moshaban.me/rss.xml" rel="self" type="application/rss+xml" />
     <description>مقالات عملية في الذكاء الاصطناعي للمؤسسات، وهندسة الحلول، والتحول الرقمي، وتأهيل الشباب.</description>
     <language>ar</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:52:12 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 10:33:08 GMT</lastBuildDate>
+    <item>
+      <title>المعادلة العربية المفقودة: كيف نبني أنظمة سيبرانية-فيزيائية عربية بتكامل الصناعة والذكاء الاصطناعي؟</title>
+      <link>https://moshaban.me/articles/arab-cyber-physical-systems-morocco-egypt/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/arab-cyber-physical-systems-morocco-egypt/</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
+      <description>من تجربة مؤتمر الاستثمار المصري المغربي: لماذا لن نحقق السيادة التقنية كجزر منعزلة، وكيف نجمع التصنيع الثقيل بالعقول البرمجية والذكاء الاصطناعي في معادلة عربية واحدة.</description>
+      <category>perspectives</category>
+    </item>
+    <item>
+      <title>كيف تتحول الظروف الصعبة لوقود عمل: من إصابة الكاراتيه والورش وسنة الجيش إلى بناء الأنظمة الحقيقية</title>
+      <link>https://moshaban.me/articles/from-karate-injury-and-service-to-applied-ai/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/from-karate-injury-and-service-to-applied-ai/</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
+      <description>دروس واقعية من رحلة عملية لم تكن سهلة: كيف تعلّمت تطويع التوقف الإجباري والتدريب الميداني وسنة الخدمة العسكرية لبناء أنظمة فعلية بدل الانتظار.</description>
+      <category>perspectives</category>
+    </item>
+    <item>
+      <title>الماسورة ممكن تتقفل فجأة: لماذا يُعدّ الاعتماد الكامل على الـ APIs الأجنبية انتحاراً هندسياً؟</title>
+      <link>https://moshaban.me/articles/foreign-api-dependency-and-ugly-20-percent/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/foreign-api-dependency-and-ugly-20-percent/</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
+      <description>لماذا بناء أنظمة شركتك على واجهات برمجية خارجية يشبه بناء عمارة على أرض إيجار، وأين تعيش «الـ 20% الصعبة» التي تصنع القيمة الحقيقية للمهندسين والشركات.</description>
+      <category>perspectives</category>
+    </item>
+    <item>
+      <title>كاميرات المصنع «غبية» لو بتصوّر الحادثة بعد وقوعها: رؤية هندسية للسلامة الصناعية بالذكاء الاصطناعي الطرفي</title>
+      <link>https://moshaban.me/articles/dumb-cameras-to-edge-ai-industrial-safety/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/dumb-cameras-to-edge-ai-industrial-safety/</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
+      <description>كيف نحول كاميرات المراقبة الصامتة إلى حارس سلامة مبرمج يتصل مباشرة بوحدة الـ PLC لإيقاف الماكينة في أقل من ثانيتين وحماية حياة العامل.</description>
+      <category>perspectives</category>
+    </item>
     <item>
       <title>لماذا أصبحت التكنولوجيا اليوم هي المعيار الفاصل بين الدول؟</title>
       <link>https://moshaban.me/articles/technology-as-measure-of-progress/</link>

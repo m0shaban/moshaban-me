@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0E1116" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#FAF9F6"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="6" fill="none" stroke="#8C5E0E" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <!-- Left: Edge Vision Optical Reticle -->
+  <circle cx="320" cy="337" r="148" fill="#FFFFFF" stroke="#0E1116" stroke-width="2.5"/>
+  <circle cx="320" cy="337" r="105" fill="none" stroke="#8C5E0E" stroke-width="2" stroke-dasharray="10 6"/>
+  <circle cx="320" cy="337" r="56" fill="#0E1116"/>
+  <circle cx="320" cy="337" r="20" fill="#D4A33A"/>
+  <!-- Corner Framing Brackets -->
+  <path d="M188 232 V198 H222 M418 198 H452 V232 M188 442 V476 H222 M418 476 H452 V442" fill="none" stroke="#8C5E0E" stroke-width="3.5" stroke-linecap="square"/>
+
+  <!-- Pipeline Arrows -->
+  <line x1="470" y1="337" x2="555" y2="337" stroke="#0E1116" stroke-width="3"/>
+  <polygon points="555,328 572,337 555,346" fill="#0E1116"/>
+
+  <!-- Center: 3-Layer Reasoning Stack -->
+  <rect x="578" y="195" width="230" height="72" rx="6" fill="#FFFFFF" stroke="#0E1116" stroke-width="2"/>
+  <rect x="578" y="301" width="230" height="72" rx="6" fill="#0E1116"/>
+  <rect x="578" y="407" width="230" height="72" rx="6" fill="#8C5E0E"/>
+  <rect x="610" y="226" width="110" height="10" rx="5" fill="#0E1116"/>
+  <rect x="610" y="332" width="135" height="10" rx="5" fill="#D4A33A"/>
+  <rect x="610" y="438" width="120" height="10" rx="5" fill="#FAF9F6"/>
+
+  <!-- Right: Deterministic PLC Safety Shield -->
+  <line x1="808" y1="337" x2="885" y2="337" stroke="#8C5E0E" stroke-width="3"/>
+  <polygon points="885,328 902,337 885,346" fill="#8C5E0E"/>
+  <path d="M915 225 L995 198 L1075 225 V355 C1075 418 1038 456 995 478 C952 456 915 418 915 355 Z" fill="#0E1116"/>
+  <path d="M936 242 L995 222 L1054 242 V350 C1054 398 1026 428 995 446 C964 428 936 398 936 350 Z" fill="none" stroke="#D4A33A" stroke-width="2.5"/>
+  <polyline points="966,336 988,358 1028,312" fill="none" stroke="#D4A33A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

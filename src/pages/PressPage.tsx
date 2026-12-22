@@ -50,6 +50,7 @@ export function PressPage() {
     { icon: Mail, label: locale === 'ar' ? 'البريد الرسمي المباشر' : 'Direct Official Email', value: IDENTITY.emailOfficial, href: `mailto:${IDENTITY.emailOfficial}` },
     { icon: Mail, label: locale === 'ar' ? 'المكتب الإعلامي والشراكات' : 'Press & Institutional Inquiries', value: IDENTITY.emailPress, href: `mailto:${IDENTITY.emailPress}` },
     { icon: Linkedin, label: 'LinkedIn', value: 'linkedin.com/in/msalatmani', href: IDENTITY.links.linkedin },
+    { icon: Globe, label: locale === 'ar' ? 'الصفحة الرسمية على فيسبوك' : 'Official Facebook Page', value: 'facebook.com/MSAlAtmaniOfficial', href: IDENTITY.links.facebookOfficial },
     { icon: Globe, label: locale === 'ar' ? 'شركة نسرونكس' : 'Nisronix Official', value: 'nisronix.com', href: IDENTITY.links.nisronix },
     { icon: Github, label: 'GitHub', value: 'github.com/m0shaban', href: IDENTITY.links.github },
     { icon: Youtube, label: 'YouTube', value: 'youtube.com/@msalatmani', href: IDENTITY.links.youtube },

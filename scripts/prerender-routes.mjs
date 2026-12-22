@@ -40,6 +40,7 @@ const DEFAULT_CATEGORY_COVER = {
   policy: '/assets/articles/cover-tech-policy.jpg',
   youth: '/assets/articles/cover-youth-education.jpg',
   engineering: '/assets/articles/cover-opensource-docs.jpg',
+  perspectives: '/assets/articles/cover-arab-cps-integration.svg',
 };
 
 const DIAGRAM_LABELS = {
@@ -197,6 +198,7 @@ const PERSON_SCHEMA = {
     'https://pypi.org/user/msalatmani/',
     'https://www.npmjs.com/~moshaban',
     'https://x.com/mshabanai',
+    'https://www.facebook.com/MSAlAtmaniOfficial',
     'https://facebook.com/msalatmani',
     'https://www.facebook.com/technoegypt0/',
   ],

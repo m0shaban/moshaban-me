@@ -30,6 +30,7 @@ export const IDENTITY = {
     pypi: 'https://pypi.org/user/msalatmani/',
     npm: 'https://www.npmjs.com/~moshaban',
     x: 'https://x.com/mshabanai',
+    facebookOfficial: 'https://www.facebook.com/MSAlAtmaniOfficial',
     facebook: 'https://facebook.com/msalatmani',
     technoEgypt: 'https://www.facebook.com/technoegypt0/',
   },
