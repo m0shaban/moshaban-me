@@ -27,7 +27,6 @@ import { getPublishedArticles } from '@/lib/articles';
 import { Reveal } from '@/components/Motion';
 import { Lightbox, type LightboxEntry } from '@/components/Lightbox';
 import { TiltGlass } from '@/components/TiltGlass';
-import { QuoteAudioPlayer } from '@/components/QuoteAudioPlayer';
 
 const DIM_ICONS = [Landmark, Building2, Code2];
 const PILLAR_ICONS = [ShieldCheck, Workflow, GraduationCap, Globe2];
@@ -120,13 +119,7 @@ export function HomePage() {
 
           <blockquote className="hero__quote">
             <p>{copy.hero.quote}</p>
-            <div className="hero__quote-foot">
-              <cite>{copy.hero.quoteCite}</cite>
-              <QuoteAudioPlayer
-                src="/assets/audio/masr-elmostaqbal-quote.mp3"
-                locale={locale}
-              />
-            </div>
+            <cite>{copy.hero.quoteCite}</cite>
           </blockquote>
 
           <div className="hero__actions">
