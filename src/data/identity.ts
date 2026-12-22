@@ -5,8 +5,12 @@ export const IDENTITY = {
     ar: 'المهندس محمد شعبان إبراهيم العتماني',
     en: 'Eng. Mohamed Shaban Ibrahim El-Atmani',
   },
+  displayName: {
+    ar: 'محمد شعبان العتماني',
+    en: 'Mohamed Shaban El-Atmani',
+  },
   shortName: {
-    ar: 'م. محمد شعبان العتماني',
+    ar: 'محمد شعبان العتماني',
     en: 'Mohamed Shaban El-Atmani',
   },
   domain: 'moshaban.me',
@@ -300,18 +304,18 @@ export const SITE_COPY = {
       press: 'المكتب الإعلامي',
     },
     hero: {
-      kicker: 'الموقع الرسمي · مصر',
+      kicker: 'مهندس · مصر',
       roles:
-        'مهندس ميكاترونكس وذكاء اصطناعي · مؤسس «نسرونكس» · العمل العام وتأهيل الشباب',
+        'مهندس ميكاترونكس وذكاء اصطناعي · مؤسس «نسرونكس»',
       summary:
-        'بشتغل على حاجة واحدة واضحة: إزاي نحوّل التكنولوجيا والذكاء الاصطناعي من كلام في مؤتمرات لأنظمة حقيقية تخدم مؤسساتنا وتأهّل شبابنا. من تأسيس «نسرونكس» للبرمجيات وحلول الذكاء الاصطناعي، لمبادرة «تكنو إيجيبت» والعمل العام والنقابي، الهدف دايماً إننا نبني تقنيتنا بإيدينا ونسيب أثر حقيقي على الأرض.',
+        'بنسعى نبني تكنولوجيا حقيقية بإتقان تنفع الناس ومؤسساتنا، ونشارك اللي بنعرفه مع الشباب بصدق. بين تأسيس «نسرونكس» للبرمجيات والذكاء الاصطناعي والعمل العام والمبادرات الشبابية، لسه في أول الطريق وبنتعلّم كل يوم، والنية واضحة: عمل متقن، وأثر نافع، والتوفيق دايماً من عند ربنا.',
       quote:
         '«الفرق بين الدول النامية والدول المتقدمة اليوم لم يعد الصناعة وحدها، بل مدى امتلاكها للتكنولوجيا والذكاء الاصطناعي ومن يبدأ أولاً. وعندنا عقول شابة قادرة تضع مصر في مصاف الدول المتقدمة برؤية واضحة وانضباط حقيقي.»',
       quoteCite: 'من لقاء برنامج «مصر المستقبل»، الفضائية المصرية',
       ctaBio: 'تعرّف على مسيرتي',
       ctaMedia: 'اللقاءات والتكريمات',
       ctaPress: 'تواصل ودعوات',
-      portraitSub: 'الجيزة، مصر · مهندس ميكاترونكس وذكاء اصطناعي',
+      portraitSub: 'مهندس ميكاترونكس وذكاء اصطناعي · مصر',
     },
     home: {
       dispatchLabel: 'أحدث مقال منشور',
@@ -438,18 +442,18 @@ export const SITE_COPY = {
       press: 'Press',
     },
     hero: {
-      kicker: 'Official Site · Egypt',
+      kicker: 'Engineer · Egypt',
       roles:
-        'Mechatronics & Applied AI Engineer · Founder of Nisronix · Public & Youth Initiatives',
+        'Mechatronics & Applied AI Engineer · Founder of Nisronix',
       summary:
-        'Focused on one practical goal: turning AI and modern technology from conference talk into reliable systems that serve organizations and empower youth. From founding Nisronix for custom software and AI engineering to Techno Egypt and civic syndicate work, the aim is building real capability on the ground.',
+        'Striving to build dependable software and AI with genuine craft that serves people and institutions, while sharing what we learn honestly with young engineers. Between founding Nisronix Systems and public youth initiatives, we are still early in the journey, learning every day with a clear intention: sincere work, lasting benefit, and trusting God for guidance and impact.',
       quote:
         '“The divide between developing and advanced nations today is no longer industry alone, but technological mastery, AI readiness, and who starts first. With clear vision and real discipline, our youth can place Egypt among leading nations.”',
       quoteCite: 'From “Masr El-Mostaqbal”, Egyptian Satellite Channel (Al-Masriya)',
       ctaBio: 'Biography & Experience',
       ctaMedia: 'Media & Honors',
       ctaPress: 'Press & Contact',
-      portraitSub: 'Giza, Egypt · Mechatronics & Applied AI Engineer',
+      portraitSub: 'Mechatronics & Applied AI Engineer · Egypt',
     },
     home: {
       dispatchLabel: 'Latest Essay',

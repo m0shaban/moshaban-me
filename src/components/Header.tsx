@@ -41,17 +41,33 @@ export function Header() {
           <a
             href="/"
             className="identity-mark"
+            aria-label={IDENTITY.displayName[locale]}
             onClick={(e) => {
               e.preventDefault();
               navigate('/');
             }}
           >
             <span className="identity-mark__monogram" aria-hidden="true">
-              <BrandMonogram size={36} />
+              <BrandMonogram size={34} />
             </span>
-            <span className="identity-mark__text">
-              <span className="identity-mark__name">{IDENTITY.shortName[locale]}</span>
-              <span className="identity-mark__sub ltr">moshaban.me</span>
+            <span className="identity-mark__divider" aria-hidden="true" />
+            <span className="identity-mark__signature-wrap">
+              <span className="identity-mark__signature">{IDENTITY.displayName[locale]}</span>
+              <svg
+                className="identity-mark__flourish"
+                viewBox="0 0 120 8"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 5.5 C 34 1.5, 84 1.5, 118 4.5"
+                  fill="none"
+                  stroke="var(--brass)"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeOpacity="0.72"
+                />
+              </svg>
             </span>
           </a>
 

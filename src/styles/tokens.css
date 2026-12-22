@@ -11,7 +11,14 @@
   --bg-surface: #ffffff;
   --bg-subtle: #f3f0ea;
   --bg-hover: #eae6dd;
-  --bg-header: rgba(250, 249, 246, 0.92);
+  --bg-header: rgba(250, 249, 246, 0.78);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-subtle: rgba(247, 244, 238, 0.68);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 12px 32px -16px rgba(14, 17, 22, 0.14), 0 1px 2px rgba(14, 17, 22, 0.05);
+  --glint-color: rgba(180, 130, 42, 0.16);
+  --aura-primary: rgba(180, 130, 42, 0.12);
+  --aura-secondary: rgba(14, 17, 22, 0.045);
 
   /* High-contrast neutral ink scale (WCAG 2.2 AA/AAA) */
   --ink: #0e1116;
@@ -37,7 +44,14 @@
   --bg-surface: #111115;
   --bg-subtle: #18181e;
   --bg-hover: #21212a;
-  --bg-header: rgba(9, 9, 11, 0.9);
+  --bg-header: rgba(9, 9, 11, 0.74);
+  --glass-bg: rgba(20, 20, 25, 0.68);
+  --glass-bg-subtle: rgba(26, 26, 33, 0.64);
+  --glass-highlight: rgba(255, 255, 255, 0.11);
+  --glass-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.78), 0 1px 0 rgba(255, 255, 255, 0.04);
+  --glint-color: rgba(212, 163, 58, 0.19);
+  --aura-primary: rgba(212, 163, 58, 0.13);
+  --aura-secondary: rgba(255, 255, 255, 0.035);
 
   --ink: #fafafa;
   --ink-secondary: #e4e4e7;
@@ -61,7 +75,9 @@
   /* Typography */
   --font-ar: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
   --font-ar-serif: 'Amiri', 'IBM Plex Sans Arabic', Georgia, serif;
+  --font-ar-sig: 'Aref Ruqaa', 'Amiri', Georgia, serif;
   --font-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-en-sig: 'Cormorant Garamond', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Strict 8pt Spacing Scale */

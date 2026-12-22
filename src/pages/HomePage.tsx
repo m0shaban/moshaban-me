@@ -26,6 +26,7 @@ import { FIELD_PHOTOS, OFFICIAL_HONORS, TV_APPEARANCES } from '@/data/media';
 import { getPublishedArticles } from '@/lib/articles';
 import { Reveal } from '@/components/Motion';
 import { Lightbox, type LightboxEntry } from '@/components/Lightbox';
+import { TiltGlass } from '@/components/TiltGlass';
 
 const DIM_ICONS = [Landmark, Building2, Code2];
 const PILLAR_ICONS = [ShieldCheck, Workflow, GraduationCap, Globe2];
@@ -106,12 +107,13 @@ export function HomePage() {
     <main className="main">
       {/* ── Editorial Hero ───────────────────────────────────────────── */}
       <section className="hero">
+        <div className="hero-aura" aria-hidden="true" />
         <div className="hero__content">
           <span className="section-kicker">
             <MapPin size={13} strokeWidth={1.8} aria-hidden="true" />
             <span>{copy.hero.kicker}</span>
           </span>
-          <h1 className="hero__name">{IDENTITY.fullName[locale]}</h1>
+          <h1 className="hero__name">{IDENTITY.displayName[locale]}</h1>
           <p className="hero__roles">{copy.hero.roles}</p>
           <p className="hero__summary">{copy.hero.summary}</p>
 
@@ -160,18 +162,20 @@ export function HomePage() {
           </div>
         </div>
 
-        <figure className="portrait-frame" style={{ margin: 0 }}>
-          <div className="portrait-frame__media">
-            <img
-              src="/assets/gallery/ms_01.jpg"
-              alt={IDENTITY.fullName[locale]}
-            />
-          </div>
-          <figcaption className="portrait-frame__caption">
-            <strong>{IDENTITY.shortName[locale]}</strong>
-            <span>{copy.hero.portraitSub}</span>
-          </figcaption>
-        </figure>
+        <TiltGlass maxTilt={4.5} className="portrait-tilt">
+          <figure className="portrait-frame" style={{ margin: 0 }}>
+            <div className="portrait-frame__media">
+              <img
+                src="/assets/gallery/ms_01.jpg"
+                alt={IDENTITY.fullName[locale]}
+              />
+            </div>
+            <figcaption className="portrait-frame__caption">
+              <strong>{IDENTITY.shortName[locale]}</strong>
+              <span>{copy.hero.portraitSub}</span>
+            </figcaption>
+          </figure>
+        </TiltGlass>
       </section>
 
       {/* ── Featured Dispatch Strip (Latest Essay) ───────────────────── */}
@@ -269,27 +273,29 @@ export function HomePage() {
               const Icon = DIM_ICONS[idx % DIM_ICONS.length];
               return (
                 <Reveal key={dim.num} delay={idx * 70}>
-                  <article className="card" style={{ height: '100%' }}>
-                    <div className="card__head-row">
-                      <span className="icon-chip" aria-hidden="true">
-                        <Icon size={17} strokeWidth={1.65} />
-                      </span>
-                      <span className="card__num ltr">/{dim.num}</span>
-                    </div>
-                    <h3 className="card__title">{dim.title}</h3>
-                    <p className="card__body">{dim.body}</p>
-                    <a
-                      href={dim.to}
-                      className="section-more"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigate(dim.to);
-                      }}
-                    >
-                      <span>{dim.cta}</span>
-                      <DirArrow size={14} aria-hidden="true" />
-                    </a>
-                  </article>
+                  <TiltGlass maxTilt={3} style={{ height: '100%' }}>
+                    <article className="card" style={{ height: '100%' }}>
+                      <div className="card__head-row">
+                        <span className="icon-chip" aria-hidden="true">
+                          <Icon size={17} strokeWidth={1.65} />
+                        </span>
+                        <span className="card__num ltr">/{dim.num}</span>
+                      </div>
+                      <h3 className="card__title">{dim.title}</h3>
+                      <p className="card__body">{dim.body}</p>
+                      <a
+                        href={dim.to}
+                        className="section-more"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate(dim.to);
+                        }}
+                      >
+                        <span>{dim.cta}</span>
+                        <DirArrow size={14} aria-hidden="true" />
+                      </a>
+                    </article>
+                  </TiltGlass>
                 </Reveal>
               );
             })}
@@ -326,16 +332,18 @@ export function HomePage() {
               const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
               return (
                 <Reveal key={pillar.index} delay={(idx % 2) * 70}>
-                  <article className="card" style={{ height: '100%' }}>
-                    <div className="card__head-row">
-                      <span className="icon-chip" aria-hidden="true">
-                        <Icon size={17} strokeWidth={1.65} />
-                      </span>
-                      <span className="card__num ltr">/{pillar.index}</span>
-                    </div>
-                    <h3 className="card__title">{pillar.title[locale]}</h3>
-                    <p className="card__body">{pillar.thesis[locale]}</p>
-                  </article>
+                  <TiltGlass maxTilt={2.8} style={{ height: '100%' }}>
+                    <article className="card" style={{ height: '100%' }}>
+                      <div className="card__head-row">
+                        <span className="icon-chip" aria-hidden="true">
+                          <Icon size={17} strokeWidth={1.65} />
+                        </span>
+                        <span className="card__num ltr">/{pillar.index}</span>
+                      </div>
+                      <h3 className="card__title">{pillar.title[locale]}</h3>
+                      <p className="card__body">{pillar.thesis[locale]}</p>
+                    </article>
+                  </TiltGlass>
                 </Reveal>
               );
             })}
@@ -415,40 +423,43 @@ export function HomePage() {
           </div>
 
           {publishedArticles[0] && (
-            <a
-              href={`/articles/${publishedArticles[0].slug}`}
-              className="article-lead"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate(`/articles/${publishedArticles[0].slug}`);
-              }}
-            >
-              <div className="article-lead__media">
-                <img
-                  src={publishedArticles[0].cover}
-                  alt={publishedArticles[0].title[locale]}
-                  loading="lazy"
-                />
-              </div>
-              <div className="article-lead__body">
-                <span className="badge badge--brass" style={{ alignSelf: 'flex-start' }}>
-                  {publishedArticles[0].categoryLabel[locale]}
-                </span>
-                <h3 className="article-lead__title">{publishedArticles[0].title[locale]}</h3>
-                <p className="article-lead__excerpt">{publishedArticles[0].excerpt[locale]}</p>
-                <div className="article-card__foot" style={{ marginTop: 8 }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                    <Calendar size={13} strokeWidth={1.7} aria-hidden="true" />
-                    <span>{publishedArticles[0].dateLabel[locale]}</span>
-                  </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--brass)', fontWeight: 600 }}>
-                    <Clock size={13} strokeWidth={1.7} aria-hidden="true" />
-                    <span>{publishedArticles[0].readTime[locale]}</span>
-                    <DirArrow size={14} aria-hidden="true" />
-                  </span>
+            <TiltGlass maxTilt={2.2} style={{ marginBottom: 'var(--space-4)' }}>
+              <a
+                href={`/articles/${publishedArticles[0].slug}`}
+                className="article-lead"
+                style={{ marginBottom: 0 }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(`/articles/${publishedArticles[0].slug}`);
+                }}
+              >
+                <div className="article-lead__media">
+                  <img
+                    src={publishedArticles[0].cover}
+                    alt={publishedArticles[0].title[locale]}
+                    loading="lazy"
+                  />
                 </div>
-              </div>
-            </a>
+                <div className="article-lead__body">
+                  <span className="badge badge--brass" style={{ alignSelf: 'flex-start' }}>
+                    {publishedArticles[0].categoryLabel[locale]}
+                  </span>
+                  <h3 className="article-lead__title">{publishedArticles[0].title[locale]}</h3>
+                  <p className="article-lead__excerpt">{publishedArticles[0].excerpt[locale]}</p>
+                  <div className="article-card__foot" style={{ marginTop: 8 }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <Calendar size={13} strokeWidth={1.7} aria-hidden="true" />
+                      <span>{publishedArticles[0].dateLabel[locale]}</span>
+                    </span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--brass)', fontWeight: 600 }}>
+                      <Clock size={13} strokeWidth={1.7} aria-hidden="true" />
+                      <span>{publishedArticles[0].readTime[locale]}</span>
+                      <DirArrow size={14} aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </TiltGlass>
           )}
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
