@@ -1,9 +1,16 @@
 import type { Locale } from '@/types';
 
-export type ArticleCategory = 'policy' | 'enterprise-ai' | 'fde' | 'youth' | 'engineering';
+export type ArticleCategory =
+  | 'policy'
+  | 'enterprise-ai'
+  | 'fde'
+  | 'youth'
+  | 'engineering'
+  | 'perspectives';
 
 export type MarkdownBlock =
-  | { type: 'h2'; text: string }
+  | { type: 'h2'; text: string; id: string }
+  | { type: 'h3'; text: string }
   | { type: 'p'; text: string }
   | { type: 'quote'; text: string }
   | { type: 'ul'; items: string[] }
@@ -19,6 +26,7 @@ export interface MarkdownArticle {
   categoryLabel: { ar: string; en: string };
   featured: boolean;
   cover: string;
+  sourceNote?: { ar: string; en: string };
   title: { ar: string; en: string };
   excerpt: { ar: string; en: string };
   readTime: { ar: string; en: string };
@@ -36,6 +44,7 @@ export const CATEGORY_LABELS: Record<ArticleCategory, { ar: string; en: string }
   policy: { ar: 'السياسات والسيادة الرقمية', en: 'Policy & Sovereignty' },
   youth: { ar: 'الشباب وسوق العمل', en: 'Youth & Careers' },
   engineering: { ar: 'الهندسة والمصدر المفتوح', en: 'Engineering & Open Source' },
+  perspectives: { ar: 'رؤى ووجهات نظر', en: 'Perspectives' },
 };
 
 export const DEFAULT_CATEGORY_COVER: Record<ArticleCategory, string> = {
@@ -44,6 +53,7 @@ export const DEFAULT_CATEGORY_COVER: Record<ArticleCategory, string> = {
   policy: '/assets/articles/cover-tech-policy.jpg',
   youth: '/assets/articles/cover-youth-education.jpg',
   engineering: '/assets/articles/cover-opensource-docs.jpg',
+  perspectives: '/assets/articles/cover-tech-policy.jpg',
 };
 
 const AR_MONTHS = [
@@ -156,6 +166,8 @@ function parseMarkdownBlocks(text: string): MarkdownBlock[] {
     tableBuffer = [];
   };
 
+  let headingIdx = 0;
+
   for (const rawLine of lines) {
     const line = rawLine.trim();
     if (!line) {
@@ -183,10 +195,14 @@ function parseMarkdownBlocks(text: string): MarkdownBlock[] {
 
     flushTable();
 
-    if (line.startsWith('## ')) {
+    if (line.startsWith('### ')) {
       flushPara();
       flushList();
-      blocks.push({ type: 'h2', text: line.slice(3).trim() });
+      blocks.push({ type: 'h3', text: line.slice(4).trim() });
+    } else if (line.startsWith('## ')) {
+      flushPara();
+      flushList();
+      blocks.push({ type: 'h2', text: line.slice(3).trim(), id: `sec-${headingIdx++}` });
     } else if (line.startsWith('> ')) {
       flushPara();
       flushList();
@@ -217,7 +233,8 @@ function normalizeCategory(value: string | undefined): ArticleCategory {
     value === 'enterprise-ai' ||
     value === 'fde' ||
     value === 'youth' ||
-    value === 'engineering'
+    value === 'engineering' ||
+    value === 'perspectives'
   ) {
     return value;
   }
@@ -243,6 +260,13 @@ const ALL_PARSED: MarkdownArticle[] = Object.entries(rawModules).map(([filePath,
     categoryLabel: CATEGORY_LABELS[category],
     featured: meta.featured === 'true',
     cover,
+    sourceNote:
+      meta.sourceNote_ar || meta.sourceNote_en
+        ? {
+            ar: meta.sourceNote_ar || meta.sourceNote_en || '',
+            en: meta.sourceNote_en || meta.sourceNote_ar || '',
+          }
+        : undefined,
     title: {
       ar: meta.title_ar || slug,
       en: meta.title_en || meta.title_ar || slug,

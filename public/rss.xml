@@ -6,13 +6,13 @@
     <atom:link href="https://moshaban.me/rss.xml" rel="self" type="application/rss+xml" />
     <description>مقالات عملية في الذكاء الاصطناعي للمؤسسات، وهندسة الحلول، والتحول الرقمي، وتأهيل الشباب.</description>
     <language>ar</language>
-    <lastBuildDate>Tue, 22 Dec 2026 08:12:39 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:38:04 GMT</lastBuildDate>
     <item>
       <title>لماذا أصبحت التكنولوجيا اليوم هي المعيار الفاصل بين الدول؟</title>
       <link>https://moshaban.me/articles/technology-as-measure-of-progress/</link>
       <guid isPermaLink="true">https://moshaban.me/articles/technology-as-measure-of-progress/</guid>
       <pubDate>Mon, 21 Dec 2026 08:00:00 GMT</pubDate>
-      <description>قراءة مباشرة في التحول من استهلاك الأدوات التقنية المستوردة إلى امتلاك القدرة على بناء أنظمتنا وحماية بيانات مؤسساتنا.</description>
+      <description>قراءة معمّقة في التحول من استهلاك البرمجيات المستوردة إلى امتلاك البنية التحتية الرقمية، والمبادئ الخمسة للسيادة التقنية للمؤسسات والدول.</description>
       <category>policy</category>
     </item>
     <item>
@@ -20,7 +20,7 @@
       <link>https://moshaban.me/articles/why-rag-fails-on-arabic-documents/</link>
       <guid isPermaLink="true">https://moshaban.me/articles/why-rag-fails-on-arabic-documents/</guid>
       <pubDate>Mon, 21 Dec 2026 08:00:00 GMT</pubDate>
-      <description>السبب الحقيقي وراء فشل أغلب أنظمة الذكاء الاصطناعي في قراءة العقود واللوائح العربية، مع معمارية الحل العملي خطوة بخطوة.</description>
+      <description>تشريح هندسي لأسباب فشل أنظمة الـ RAG في العقود واللوائح العربية: تطبيع اليونيكود، التقطيع البنيوي، حقن الترويسات، والبحث الهجين بخوارزمية RRF.</description>
       <category>enterprise-ai</category>
     </item>
     <item>
@@ -28,79 +28,79 @@
       <link>https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/</link>
       <guid isPermaLink="true">https://moshaban.me/articles/sovereign-offline-ai-for-enterprises/</guid>
       <pubDate>Sun, 20 Dec 2026 08:00:00 GMT</pubDate>
-      <description>الفرق العملي بين استخدام أدوات الذكاء الاصطناعي السحابية العامة وبين تشغيل منظومة خاصة داخل خوادم المؤسسة بدون تسريب أي بيانات.</description>
+      <description>تشريح هندسي وعملي للفرق بين السحابة العامة والذكاء الاصطناعي المعزول أوفلاين: معمارية vLLM و Ollama، وحسابات VRAM و KV Cache، ومنع تسريب البيانات.</description>
       <category>enterprise-ai</category>
+    </item>
+    <item>
+      <title>يعني إيه مهندس حلول ميداني (FDE)؟ وليه السوق محتاجه أكتر من المبرمج التقليدي؟</title>
+      <link>https://moshaban.me/articles/what-is-forward-deployed-engineering/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/what-is-forward-deployed-engineering/</guid>
+      <pubDate>Sun, 20 Dec 2026 08:00:00 GMT</pubDate>
+      <description>شرح عملي لدور مهندس الحلول الميداني، ومصفوفة الاستكشاف الطبقي في أول 48 ساعة داخل أي مؤسسة لتحويل المشكلات الواقعية لأنظمة إنتاجية.</description>
+      <category>fde</category>
     </item>
     <item>
       <title>بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟</title>
       <link>https://moshaban.me/articles/mcp-protocol-and-rbac-in-enterprise-ai/</link>
       <guid isPermaLink="true">https://moshaban.me/articles/mcp-protocol-and-rbac-in-enterprise-ai/</guid>
       <pubDate>Sun, 20 Dec 2026 08:00:00 GMT</pubDate>
-      <description>ليه ربط الذكاء الاصطناعي بقواعد بيانات الشركة بدون طبقة صلاحيات واضحة يمثل ثغرة خطيرة، وإزاي بروتوكول MCP بينظّم العلاقة بحدود محكمة.</description>
-      <category>fde</category>
-    </item>
-    <item>
-      <title>يعني إيه مهندس حلول ميداني (FDE)؟ وليه السوق محتاجه أكتر من المبرمج التقليدي؟</title>
-      <link>https://moshaban.me/articles/what-is-forward-deployed-engineering/</link>
-      <guid isPermaLink="true">https://moshaban.me/articles/what-is-forward-deployed-engineering/</guid>
-      <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
-      <description>خلاصة الخبرة الميدانية وموسوعة هندسة الحلول: الفرق بين كتابة كود منعزل وبين النزول لأرض التشغيل لتحويل المشكلة لنظام شغال.</description>
-      <category>fde</category>
-    </item>
-    <item>
-      <title>ليه 80% من تجارب الذكاء الاصطناعي في الشركات بتقف عند الديمو وما بتوصلش للإنتاج؟</title>
-      <link>https://moshaban.me/articles/why-80-percent-of-enterprise-ai-demos-fail/</link>
-      <guid isPermaLink="true">https://moshaban.me/articles/why-80-percent-of-enterprise-ai-demos-fail/</guid>
-      <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
-      <description>الفرق الحقيقي بين عرض تقديمي مبهر في قاعة الاجتماعات ونظام تشغيلي يتحمل ضغط الموظفين والعملاء كل يوم.</description>
+      <description>الدليل العملي لتأمين وكلاء الذكاء الاصطناعي في المؤسسات: عزل أدوات MCP، وفرض صلاحيات RBAC الحتمية، وسد ثغرة اختلاط الأوامر بالبيانات.</description>
       <category>fde</category>
     </item>
     <item>
       <title>إزاي نقفّل الفجوة بين الدراسة الجامعية وسوق التكنولوجيا الحديث؟</title>
       <link>https://moshaban.me/articles/bridging-universities-and-modern-tech-market/</link>
       <guid isPermaLink="true">https://moshaban.me/articles/bridging-universities-and-modern-tech-market/</guid>
-      <pubDate>Fri, 18 Dec 2026 08:00:00 GMT</pubDate>
-      <description>دروس من تجربة مبادرة تكنو إيجيبت والعمل مع آلاف الطلاب: ليه التكنولوجيا النهاردة ضرورية لكل التخصصات مش للمهندسين بس.</description>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
+      <description>خارطة طريق عملية للطلاب والجامعات لسد الفجوة بين المنهج النظري ومتطلبات سوق الذكاء الاصطناعي والهندسة التطبيقية في 2026–2027.</description>
       <category>youth</category>
+    </item>
+    <item>
+      <title>ليه 80% من تجارب الذكاء الاصطناعي في الشركات بتقف عند الديمو وما بتوصلش للإنتاج؟</title>
+      <link>https://moshaban.me/articles/why-80-percent-of-enterprise-ai-demos-fail/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/why-80-percent-of-enterprise-ai-demos-fail/</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
+      <description>تشريح صريح للفجوة بين العروض التقديمية المبهرة والأنظمة التشغيلية الحقيقية، مع منهجية الانتقال المنضبط من التجربة للإنتاج (Spec + Zero-Mock + Canary).</description>
+      <category>fde</category>
+    </item>
+    <item>
+      <title>وكلاء الصوت وواتساب باللهجة المصرية والخليجية: إزاي بتغيّر المبيعات وخدمة العملاء؟</title>
+      <link>https://moshaban.me/articles/arabic-voice-and-whatsapp-agents-in-business/</link>
+      <guid isPermaLink="true">https://moshaban.me/articles/arabic-voice-and-whatsapp-agents-in-business/</guid>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 GMT</pubDate>
+      <description>الهندسة الحقيقية وراء وكلاء الصوت وواتساب بالعربية: ميزانية الـ 500 مللي ثانية، المقاطعة الحية (Barge-In)، وفهم اللهجات، والربط المباشر بالـ CRM.</description>
+      <category>enterprise-ai</category>
     </item>
     <item>
       <title>قوانين حماية البيانات في مصر والسعودية والإمارات (PDPL): إيه معناها عملياً للشركات؟</title>
       <link>https://moshaban.me/articles/pdpl-data-protection-egypt-saudi-uae/</link>
       <guid isPermaLink="true">https://moshaban.me/articles/pdpl-data-protection-egypt-saudi-uae/</guid>
       <pubDate>Fri, 18 Dec 2026 08:00:00 GMT</pubDate>
-      <description>قراءة عملية مبسطة لكيفية تأثير تشريعات حماية البيانات الشخصية في المنطقة على قرارات الذكاء الاصطناعي والاستضافة داخل الشركات.</description>
+      <description>دليل عملي لمديري التقنية وأصحاب الشركات حول ترجمة تشريعات حماية البيانات الشخصية في مصر والخليج إلى قرارات هندسية واضحة في مشاريع الذكاء الاصطناعي.</description>
       <category>policy</category>
-    </item>
-    <item>
-      <title>وكلاء الصوت وواتساب باللهجة المصرية والخليجية: كيف تغيّر المبيعات وخدمة العملاء؟</title>
-      <link>https://moshaban.me/articles/arabic-voice-and-whatsapp-agents-in-business/</link>
-      <guid isPermaLink="true">https://moshaban.me/articles/arabic-voice-and-whatsapp-agents-in-business/</guid>
-      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
-      <description>لماذا فشلت البوتات التقليدية القديمة، وكيف تغيّر الوكلاء الأذكياء باللهجة المحلية والربط المباشر بـ CRM تجربة العميل في مصر والخليج.</description>
-      <category>enterprise-ai</category>
     </item>
     <item>
       <title>أتمتة الشركات اللي أنظمتها قديمة بدون API: دروس من أرض المصنع والعمليات</title>
       <link>https://moshaban.me/articles/no-api-erp-and-legacy-automation/</link>
       <guid isPermaLink="true">https://moshaban.me/articles/no-api-erp-and-legacy-automation/</guid>
-      <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
-      <description>أغلب الشركات والمصانع القائمة شغالة بأنظمة ERP قديمة ومقفولة. إزاي بتدخل الأتمتة والذكاء الاصطناعي من غير ما تهد النظام وتوقف الشغل؟</description>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+      <description>إزاي تربط أنظمة المحاسبة والمخازن القديمة المغلقة بالذكاء الاصطناعي والواتساب ولوحات القيادة بأمان كامل وبدون تعطيل التشغيل اليومي.</description>
       <category>fde</category>
     </item>
     <item>
       <title>التحول الرقمي الحقيقي: ليه الأنظمة اللي بتشتغل أوفلاين بتكسب وقت الضغط؟</title>
       <link>https://moshaban.me/articles/why-offline-first-systems-win-in-the-field/</link>
       <guid isPermaLink="true">https://moshaban.me/articles/why-offline-first-systems-win-in-the-field/</guid>
-      <pubDate>Tue, 15 Dec 2026 08:00:00 GMT</pubDate>
-      <description>تجارب ميدانية من بناء أنظمة مخازن ونقاط صرف وتشغيل داخل بيئات حقيقية لا تحتمل التوقف عند انقطاع الإنترنت.</description>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
+      <description>دروس ميدانية في تصميم أنظمة المخازن ونقاط الصرف والفروع والمواقع الصناعية اللي بتفضل شغالة بكفاءة 100% حتى لو انقطع الإنترنت بالكامل.</description>
       <category>engineering</category>
     </item>
     <item>
       <title>توطين التكنولوجيا من الجذور: ليه لازم نشارك في تطوير الأدوات العالمية لدعم العربية؟</title>
       <link>https://moshaban.me/articles/improving-arabic-in-global-open-source/</link>
       <guid isPermaLink="true">https://moshaban.me/articles/improving-arabic-in-global-open-source/</guid>
-      <pubDate>Mon, 14 Dec 2026 08:00:00 GMT</pubDate>
-      <description>لماذا نحتاج كمهندسين عرب أن نساهم مباشرة في المكتبات المفتوحة المصدر العالمية بدلاً من الاكتفاء بشكوى ضعف دعم اللغة العربية فيها.</description>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 GMT</pubDate>
+      <description>قصة إصلاح فك تشفير الرموز العربية /afii في مكتبة pypdf العالمية وفق معيار ISO/IEC 10036، ولماذا يختصر المصدر المفتوح سنوات على كل مطوري المنطقة.</description>
       <category>engineering</category>
     </item>
   </channel>

@@ -44,7 +44,18 @@ content:
               label: الشباب وسوق العمل
             - value: engineering
               label: الهندسة والمصدر المفتوح
-        default: enterprise-ai
+            - value: perspectives
+              label: رؤى ووجهات نظر
+        default: perspectives
+      - name: cover
+        label: صورة الغلاف (اختياري)
+        type: image
+      - name: sourceNote_ar
+        label: ملاحظة المصدر (اختياري - عربي)
+        type: string
+      - name: sourceNote_en
+        label: Source Note (Optional - EN)
+        type: string
       - name: featured
         label: مقال مميز
         type: boolean

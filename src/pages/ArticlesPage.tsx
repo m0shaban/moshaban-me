@@ -33,6 +33,7 @@ const CATEGORIES: Array<'all' | ArticleCategory> = [
   'policy',
   'youth',
   'engineering',
+  'perspectives',
 ];
 
 export function ArticlesPage({ slug }: { slug?: string }) {
@@ -109,6 +110,35 @@ export function ArticlesPage({ slug }: { slug?: string }) {
               <img src={article.cover} alt={article.title[locale]} />
             </figure>
 
+            {article.sourceNote && (
+              <div className="article-source-note">
+                <BookOpen size={15} strokeWidth={1.7} style={{ color: 'var(--brass)', flexShrink: 0 }} aria-hidden="true" />
+                <span>{article.sourceNote[locale]}</span>
+              </div>
+            )}
+
+            {/* ── Auto Table of Contents for Long-Form Essays ────────── */}
+            {(() => {
+              const toc = article.blocks[locale].filter(
+                (b): b is Extract<typeof b, { type: 'h2' }> => b.type === 'h2',
+              );
+              if (toc.length < 3) return null;
+              return (
+                <nav className="article-toc" aria-label={locale === 'ar' ? 'فهرس المقال' : 'Table of contents'}>
+                  <span className="article-toc__title">
+                    {locale === 'ar' ? 'في هذا المقال' : 'In this essay'}
+                  </span>
+                  <ol className="article-toc__list">
+                    {toc.map((h) => (
+                      <li key={h.id}>
+                        <a href={`#${h.id}`}>{h.text}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              );
+            })()}
+
             {article.relatedUrl && (
               <div style={{ marginBottom: 24 }}>
                 <a
@@ -126,7 +156,8 @@ export function ArticlesPage({ slug }: { slug?: string }) {
             )}
 
             {article.blocks[locale].map((blk, idx) => {
-              if (blk.type === 'h2') return <h2 key={idx}>{blk.text}</h2>;
+              if (blk.type === 'h2') return <h2 key={idx} id={blk.id}>{blk.text}</h2>;
+              if (blk.type === 'h3') return <h3 key={idx}>{blk.text}</h3>;
               if (blk.type === 'diagram') {
                 return <ArticleDiagram key={idx} id={blk.id} locale={locale} />;
               }

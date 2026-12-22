@@ -104,7 +104,13 @@ function markdownToHtml(md) {
       continue;
     }
     flushTable();
-    if (line.startsWith('## ')) {
+    if (line.startsWith('### ')) {
+      if (inList) {
+        out.push('</ul>');
+        inList = false;
+      }
+      out.push(`<h3>${escapeHtml(line.slice(4).trim())}</h3>`);
+    } else if (line.startsWith('## ')) {
       if (inList) {
         out.push('</ul>');
         inList = false;
