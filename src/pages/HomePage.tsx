@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,6 +14,7 @@ import {
   Landmark,
   Mail,
   MapPin,
+  Maximize2,
   ShieldCheck,
   Tv,
   User,
@@ -23,6 +25,7 @@ import { getSiteCopy, IDENTITY, POLICY_PILLARS } from '@/data/identity';
 import { FIELD_PHOTOS, OFFICIAL_HONORS, TV_APPEARANCES } from '@/data/media';
 import { getPublishedArticles } from '@/lib/articles';
 import { Reveal } from '@/components/Motion';
+import { Lightbox, type LightboxEntry } from '@/components/Lightbox';
 
 const DIM_ICONS = [Landmark, Building2, Code2];
 const PILLAR_ICONS = [ShieldCheck, Workflow, GraduationCap, Globe2];
@@ -33,6 +36,32 @@ export function HomePage() {
   const DirArrow = locale === 'ar' ? ArrowLeft : ArrowRight;
   const publishedArticles = getPublishedArticles();
   const latestArticle = publishedArticles[0];
+  const [bannerLightboxIdx, setBannerLightboxIdx] = useState<number | null>(null);
+
+  const bannerSlides: LightboxEntry[] = [
+    {
+      src: '/assets/media/panorama-banner.jpg',
+      title:
+        locale === 'ar'
+          ? 'بانوراما المسيرة الإعلامية والميدانية'
+          : 'Media, Ministerial & Field Highlights Panorama',
+      subtitle:
+        locale === 'ar'
+          ? 'لقاءات القنوات المصرية، والفعاليات مع وزارة الشباب والرياضة، والتكريمات، وندوات تأهيل الشباب.'
+          : 'Egyptian TV interviews, Ministry of Youth briefings, official honors, and youth leadership sessions.',
+    },
+    {
+      src: '/assets/media/mosaic-wall.jpg',
+      title:
+        locale === 'ar'
+          ? 'الجدارية الشاملة للمحطات والتكريمات'
+          : 'Full Career & Public Engagements Mosaic',
+      subtitle:
+        locale === 'ar'
+          ? 'تجميعة موثقة للظهور الإعلامي، والفعاليات الوزارية، والهاكاثونات، والوفود الدولية، والشهادات.'
+          : 'Verified mosaic of national broadcasts, ministerial sessions, hackathons, regional delegations, and honors.',
+    },
+  ];
 
   const mediaHighlights = [
     {
@@ -169,6 +198,56 @@ export function HomePage() {
           </a>
         </Reveal>
       )}
+
+      {/* ── Visual Career & Media Panorama Strip ─────────────────────── */}
+      <Reveal delay={90}>
+        <figure className="panorama-card" style={{ marginInline: 0 }}>
+          <button
+            type="button"
+            className="panorama-card__btn"
+            onClick={() => setBannerLightboxIdx(0)}
+            aria-label={
+              locale === 'ar'
+                ? 'فتح بانوراما المسيرة الإعلامية والميدانية بالحجم الكامل'
+                : 'Open media and field panorama in full size'
+            }
+          >
+            <div className="panorama-card__frame">
+              <img
+                src="/assets/media/panorama-banner.jpg"
+                alt={
+                  locale === 'ar'
+                    ? 'بانوراما المسيرة الإعلامية والميدانية للمهندس محمد شعبان إبراهيم العتماني'
+                    : 'Media and field engagements panorama of Eng. Mohamed Shaban Ibrahim El-Atmani'
+                }
+                loading="lazy"
+              />
+              <span className="panorama-card__zoom">
+                <Maximize2 size={13} strokeWidth={1.8} aria-hidden="true" />
+                <span>{locale === 'ar' ? 'عرض الجدارية كاملة' : 'Expand Panorama'}</span>
+              </span>
+            </div>
+          </button>
+          <figcaption className="panorama-card__bar">
+            <span className="panorama-card__caption">
+              {locale === 'ar'
+                ? 'بانوراما موثقة: لقاءات تلفزيونية، وفعاليات وزارية، وتكريمات، وندوات شبابية'
+                : 'Verified Panorama: National broadcasts, ministerial briefings, honors & youth sessions'}
+            </span>
+            <a
+              href="/media"
+              className="section-more"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/media');
+              }}
+            >
+              <span>{copy.home.mediaMore}</span>
+              <DirArrow size={14} aria-hidden="true" />
+            </a>
+          </figcaption>
+        </figure>
+      </Reveal>
 
       {/* ── The 3 Integrated Dimensions ──────────────────────────────── */}
       <Reveal>
@@ -369,6 +448,13 @@ export function HomePage() {
           </div>
         </section>
       </Reveal>
+      <Lightbox
+        items={bannerSlides}
+        index={bannerLightboxIdx}
+        closeLabel={copy.media.close}
+        onClose={() => setBannerLightboxIdx(null)}
+        onChange={setBannerLightboxIdx}
+      />
     </main>
   );
 }

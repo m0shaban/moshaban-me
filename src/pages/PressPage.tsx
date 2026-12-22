@@ -92,6 +92,14 @@ export function PressPage() {
                 <Download size={14} aria-hidden="true" />
                 <span>{locale === 'ar' ? 'البورتريه الخطي' : 'Editorial Ink Portrait'}</span>
               </a>
+              <a
+                href="/assets/media/panorama-banner.jpg"
+                download="Mohamed_Shaban_Media_Panorama_Banner.jpg"
+                className="ctrl-btn"
+              >
+                <Download size={14} aria-hidden="true" />
+                <span>{locale === 'ar' ? 'البانر الإعلامي العريض' : 'Media Panorama Banner'}</span>
+              </a>
             </div>
           </div>
 
@@ -110,6 +118,35 @@ export function PressPage() {
               {copy.press.bioShort}
             </blockquote>
           </div>
+
+          <figure className="panorama-card" style={{ marginInline: 0, marginTop: 18 }}>
+            <div className="panorama-card__frame">
+              <img
+                src="/assets/media/panorama-banner.jpg"
+                alt={
+                  locale === 'ar'
+                    ? 'البانر الإعلامي الرسمي للمهندس محمد شعبان إبراهيم العتماني'
+                    : 'Official media panorama banner of Eng. Mohamed Shaban Ibrahim El-Atmani'
+                }
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="panorama-card__bar">
+              <span className="panorama-card__caption">
+                {locale === 'ar'
+                  ? 'غلاف إعلامي بانورامي جاهز للاستخدام الصحفي وتغطية الندوات والمؤتمرات'
+                  : 'Press-ready panoramic header banner for media coverage, panels, and conference announcements'}
+              </span>
+              <a
+                href="/assets/media/mosaic-wall.jpg"
+                download="Mohamed_Shaban_Full_Mosaic_Archive.jpg"
+                className="section-more"
+              >
+                <Download size={13} aria-hidden="true" />
+                <span>{locale === 'ar' ? 'تحميل الجدارية الكاملة' : 'Download Full Mosaic'}</span>
+              </a>
+            </figcaption>
+          </figure>
         </section>
       </Reveal>
 

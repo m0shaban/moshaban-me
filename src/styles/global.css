@@ -501,6 +501,81 @@ html[lang='en'] .hero__quote p {
   flex-shrink: 0;
 }
 
+/* ── Editorial Panorama Banner & Visual Archive Mural ─────────────────── */
+.panorama-card {
+  margin-top: 26px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  padding: 10px;
+  box-shadow: var(--shadow-card);
+  transition: transform 280ms var(--ease-expo), border-color 200ms var(--ease), box-shadow 280ms var(--ease);
+}
+
+.panorama-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brass-border);
+  box-shadow: var(--shadow-hover);
+}
+
+.panorama-card__btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: start;
+}
+
+.panorama-card__frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: #0e1116;
+}
+
+.panorama-card__frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 460ms var(--ease-expo);
+}
+
+.panorama-card:hover .panorama-card__frame img {
+  transform: scale(1.015);
+}
+
+.panorama-card__zoom {
+  position: absolute;
+  bottom: 12px;
+  inset-inline-end: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(14, 17, 22, 0.78);
+  color: #faf9f6;
+  border: 1px solid rgba(212, 163, 58, 0.45);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.panorama-card__bar {
+  padding: 12px 6px 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panorama-card__caption {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
 /* ── Refined Icon Chips & Editorial Cards ─────────────────────────────── */
 .icon-chip {
   width: 34px;

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Award, Camera, Film, Tv } from 'lucide-react';
+import { ArrowUpRight, Award, Camera, Film, Maximize2, Tv } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { getSiteCopy } from '@/data/identity';
 import { FIELD_PHOTOS, OFFICIAL_HONORS, TV_APPEARANCES } from '@/data/media';
@@ -47,6 +47,34 @@ export function MediaPage() {
     setLightboxIndex(idx);
   };
 
+  const openMosaicWall = (idx: number) => {
+    setLightboxItems([
+      {
+        src: '/assets/media/mosaic-wall.jpg',
+        title:
+          locale === 'ar'
+            ? 'الجدارية الشاملة للمسيرة الإعلامية والميدانية'
+            : 'Full Media, Ministerial & Field Mosaic',
+        subtitle:
+          locale === 'ar'
+            ? 'تجميعة موثقة لأبرز اللقاءات التلفزيونية، والفعاليات الوزارية، والهاكاثونات، والدروع الرسمية.'
+            : 'Verified visual archive of TV broadcasts, ministerial sessions, hackathons, and official shields.',
+      },
+      {
+        src: '/assets/media/panorama-banner.jpg',
+        title:
+          locale === 'ar'
+            ? 'البانر البانورامي العريض'
+            : 'Wide Editorial Panorama Banner',
+        subtitle:
+          locale === 'ar'
+            ? 'نسخة بانورامية عالية الدقة للمحطات الإعلامية والشبابية.'
+            : 'High-resolution wide panorama of media and youth leadership highlights.',
+      },
+    ]);
+    setLightboxIndex(idx);
+  };
+
   return (
     <main className="main">
       <div className="page-head">
@@ -57,6 +85,51 @@ export function MediaPage() {
         <h1 className="page-title">{copy.media.title}</h1>
         <p className="page-lede">{copy.media.lede}</p>
       </div>
+
+      {/* ── Opening Full Career Visual Mosaic ────────────────────────── */}
+      <Reveal>
+        <figure className="panorama-card" style={{ marginInline: 0, marginTop: 30 }}>
+          <button
+            type="button"
+            className="panorama-card__btn"
+            onClick={() => openMosaicWall(0)}
+            aria-label={
+              locale === 'ar'
+                ? 'فتح الجدارية الشاملة بدقتها الكاملة'
+                : 'Open full career visual mosaic in full resolution'
+            }
+          >
+            <div className="panorama-card__frame">
+              <img
+                src="/assets/media/mosaic-wall.jpg"
+                alt={
+                  locale === 'ar'
+                    ? 'جدارية مجمعة للقاءات التلفزيونية والفعاليات الوزارية والتكريمات للمهندس محمد شعبان العتماني'
+                    : 'Full visual mosaic of TV appearances, ministerial events, and honors of Eng. Mohamed Shaban El-Atmani'
+                }
+              />
+              <span className="panorama-card__zoom">
+                <Maximize2 size={13} strokeWidth={1.8} aria-hidden="true" />
+                <span>{locale === 'ar' ? 'تكبير الجدارية كاملة' : 'View Full Mosaic'}</span>
+              </span>
+            </div>
+          </button>
+          <figcaption className="panorama-card__bar">
+            <span className="panorama-card__caption">
+              {locale === 'ar'
+                ? 'الجدارية الشاملة: أكثر من 25 محطة موثقة بين القنوات المصرية والوزارات والمبادرات والتكريمات'
+                : 'Complete Visual Archive: 25+ documented moments across national TV, ministries, initiatives & honors'}
+            </span>
+            <button
+              type="button"
+              className="section-more"
+              onClick={() => openMosaicWall(1)}
+            >
+              <span>{locale === 'ar' ? 'عرض البانر العريض' : 'View Wide Panorama'}</span>
+            </button>
+          </figcaption>
+        </figure>
+      </Reveal>
 
       {/* ── National TV & Radio Appearances ──────────────────────────── */}
       <Reveal>
