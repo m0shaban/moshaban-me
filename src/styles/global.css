@@ -450,11 +450,101 @@ html[lang='en'] .hero__quote p {
 
 .hero__quote cite {
   display: block;
-  margin-top: 6px;
+  margin-top: 0;
   font-style: normal;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-muted);
+}
+
+.hero__quote-foot {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.quote-audio {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--brass-border);
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+.quote-audio__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: var(--ink);
+  color: var(--bg);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: transform 180ms var(--ease-expo), opacity 160ms var(--ease);
+}
+
+.quote-audio__btn:hover {
+  opacity: 0.9;
+  transform: scale(1.03);
+}
+
+.quote-audio__wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 18px;
+  width: 68px;
+  direction: ltr;
+  cursor: pointer;
+}
+
+.quote-audio__bar {
+  flex: 1;
+  min-width: 2.5px;
+  border-radius: 99px;
+  background-color: var(--border-strong);
+  transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.quote-audio__bar.is-active {
+  background-color: var(--brass);
+}
+
+.quote-audio.is-playing .quote-audio__bar {
+  animation: wavePulse 900ms ease-in-out infinite alternate;
+}
+
+@keyframes wavePulse {
+  from {
+    transform: scaleY(0.55);
+  }
+  to {
+    transform: scaleY(1.08);
+  }
+}
+
+.quote-audio__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-subtle);
+  white-space: nowrap;
 }
 
 .hero__actions {
@@ -1676,6 +1766,10 @@ html[dir='rtl'] .reading-progress__bar {
 
   .tilt-glass::after {
     display: none !important;
+  }
+
+  .quote-audio.is-playing .quote-audio__bar {
+    animation: none !important;
   }
 }
 
