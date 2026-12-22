@@ -4,7 +4,7 @@ status: published
 publishDate: "2027-03-25"
 category: engineering
 featured: false
-cover: "/assets/articles/cover-arabic-rag.svg"
+cover: "/assets/articles/cover-arabic-rag.jpg"
 title_ar: "قواعد البيانات الحديثة للذكاء الاصطناعي: متى تكفي PostgreSQL ومتى تحتاج Vector Database منفصلة؟"
 title_en: "PostgreSQL + pgvector vs. Dedicated Vector Databases: Making the Right Call"
 excerpt_ar: "مقارنة هندسية صريحة لتقليل تعقيد البنية التحتية في مشاريع الذكاء الاصطناعي المؤسسية."

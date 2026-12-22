@@ -4,7 +4,7 @@ status: published
 publishDate: "2027-02-08"
 category: fde
 featured: false
-cover: "/assets/articles/cover-offline-field.svg"
+cover: "/assets/articles/cover-offline-field.jpg"
 title_ar: "لماذا تحتاج أنظمة الذكاء الاصطناعي لخطط طوارئ وتحويل تلقائي (Failover) عند تعطل النماذج؟"
 title_en: "Why Production AI Systems Need Automated Failover and Circuit Breakers"
 excerpt_ar: "إزاي تضمن استمرار عمل شركتك حتى لو تعطل مزود النموذج السحابي أو ارتفعت أوقات الاستجابة فجأة."

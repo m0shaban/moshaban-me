@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-22"
 category: perspectives
 featured: true
-cover: "/assets/articles/cover-arab-cps-integration.svg"
+cover: "/assets/articles/cover-arab-cps-integration.jpg"
 sourceNote_ar: "رؤية شخصية مستخلصة من تجربتي في ملف التحول الرقمي بمؤتمر الاستثمار المصري المغربي وتكريم غرفة التجارة والصناعة بالدار البيضاء سطات"
 sourceNote_en: "Personal perspective from leading the digital transformation track at the Egyptian-Moroccan Investment Conference and Casablanca-Settat recognition"
 title_ar: "المعادلة العربية المفقودة: كيف نبني أنظمة سيبرانية-فيزيائية عربية بتكامل الصناعة والذكاء الاصطناعي؟"

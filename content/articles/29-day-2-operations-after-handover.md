@@ -4,7 +4,7 @@ status: published
 publishDate: "2027-02-18"
 category: fde
 featured: false
-cover: "/assets/articles/cover-erp-bridge.svg"
+cover: "/assets/articles/cover-erp-bridge.jpg"
 title_ar: "تسليم اليوم الثاني (Day-2 Operations): كيف يضمن المهندس إن النظام يشتغل بكفاءة بعد ما يمشي؟"
 title_en: "Day-2 Operations: Keeping Deployed AI Systems Reliable After Handover"
 excerpt_ar: "ليه كتير من الأنظمة بتتدهور بعد شهرين من التسليم، وإيه التجهيزات اللي بتخلي النظام يعيش ويكبر بسلاسة."

@@ -40,7 +40,7 @@ const DEFAULT_CATEGORY_COVER = {
   policy: '/assets/articles/cover-tech-policy.jpg',
   youth: '/assets/articles/cover-youth-education.jpg',
   engineering: '/assets/articles/cover-opensource-docs.jpg',
-  perspectives: '/assets/articles/cover-arab-cps-integration.svg',
+  perspectives: '/assets/articles/cover-arab-cps-integration.jpg',
 };
 
 const DIAGRAM_LABELS = {

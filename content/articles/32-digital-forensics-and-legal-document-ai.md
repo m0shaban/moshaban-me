@@ -4,7 +4,7 @@ status: published
 publishDate: "2027-03-01"
 category: enterprise-ai
 featured: false
-cover: "/assets/articles/cover-arabic-rag.svg"
+cover: "/assets/articles/cover-arabic-rag.jpg"
 title_ar: "التحقيق الرقمي وفحص الملفات القانونية بالذكاء الاصطناعي المحلي دون تسريب"
 title_en: "Local AI for Legal Review and Digital Forensics Without Cloud Exposure"
 excerpt_ar: "كيف تساعد الأنظمة المعزولة مكاتب المحاماة وإدارات المراجعة في بناء خطوط زمنية ومقارنة العقود بأمان تام."

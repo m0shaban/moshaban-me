@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-16"
 category: engineering
 featured: false
-cover: "/assets/articles/cover-offline-field.svg"
+cover: "/assets/articles/cover-offline-field.jpg"
 sourceNote_ar: "مقتطف هندسي من البابين السابع والثالث عشر في موسوعة مهندس الذكاء الاصطناعي الميداني (المرونة الميدانية ومزامنة CRDTs)"
 sourceNote_en: "Engineering excerpt from Parts VII & XIII of the FDE Enterprise AI Encyclopedia (Edge Resilience & Offline-First CRDT Sync)"
 title_ar: "التحول الرقمي الحقيقي: ليه الأنظمة اللي بتشتغل أوفلاين بتكسب وقت الضغط؟"

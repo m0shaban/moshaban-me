@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-22"
 category: perspectives
 featured: false
-cover: "/assets/articles/cover-api-sovereignty-bridge.svg"
+cover: "/assets/articles/cover-api-sovereignty-bridge.jpg"
 sourceNote_ar: "خلاصة سلسلة كتاباتي التقنية على لينكدإن حول السيادة التقنية، و«الـ 20% الصعبة»، ونهاية البرمجيات التقليدية"
 sourceNote_en: "Distilled from my LinkedIn engineering essays on API sovereignty, the Ugly 20%, and the end of commoditized software"
 title_ar: "الماسورة ممكن تتقفل فجأة: لماذا يُعدّ الاعتماد الكامل على الـ APIs الأجنبية انتحاراً هندسياً؟"

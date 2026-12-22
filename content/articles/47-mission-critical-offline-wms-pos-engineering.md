@@ -4,7 +4,7 @@ status: published
 publishDate: "2027-04-08"
 category: engineering
 featured: false
-cover: "/assets/articles/cover-offline-field-systems.svg"
+cover: "/assets/articles/cover-offline-field.jpg"
 sourceNote_ar: "مستخلص من تجربة تصميم وتشغيل أنظمة إدارة مخازن ونقاط صرف تعمل أوفلاين بالكامل على .NET 8 / WPF"
 sourceNote_en: "Distilled from engineering and deploying offline-first .NET 8 / WPF warehouse and POS platforms on legacy hardware"
 title_ar: "هندسة الأنظمة الحرجة أوفلاين: دروس عملية من بناء أنظمة مخازن ونقاط صرف لا تقبل التوقف"

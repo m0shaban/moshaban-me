@@ -4,7 +4,7 @@ status: published
 publishDate: "2027-04-05"
 category: policy
 featured: false
-cover: "/assets/articles/cover-pdpl-compliance.svg"
+cover: "/assets/articles/cover-pdpl-compliance.jpg"
 sourceNote_ar: "مستخلص من كتاباتي حول إقامة البيانات والأمن القومي التكنولوجي وذكاء المستندات السيادي"
 sourceNote_en: "Distilled from my writings on data residency, Egypt's National AI Strategy, and visually grounded GraphRAG"
 title_ar: "إقامة البيانات كأمن قومي: لماذا تحتاج المؤسسات لـ GraphRAG وإثبات بصري يمنع التخمين؟"

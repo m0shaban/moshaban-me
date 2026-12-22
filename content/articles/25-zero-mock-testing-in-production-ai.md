@@ -4,7 +4,7 @@ status: published
 publishDate: "2027-02-04"
 category: fde
 featured: false
-cover: "/assets/articles/cover-demo-to-prod.svg"
+cover: "/assets/articles/cover-demo-to-prod.jpg"
 title_ar: "الاختبارات الحقيقية بدون تزييف (Zero-Mock Testing): إزاي تضمن إن نظامك ما يقعش يوم الإطلاق؟"
 title_en: "Zero-Mock Testing for Enterprise AI: How to Ship Systems That Survive Launch Day"
 excerpt_ar: "ليه الاختبارات المبنية على بيانات وهمية بتخدع فرق التطوير، وإزاي تبني اختبارات واقعية تكشف الأخطاء قبل العميل."

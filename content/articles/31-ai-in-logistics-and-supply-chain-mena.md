@@ -4,7 +4,7 @@ status: published
 publishDate: "2027-02-25"
 category: enterprise-ai
 featured: false
-cover: "/assets/articles/cover-erp-bridge.svg"
+cover: "/assets/articles/cover-erp-bridge.jpg"
 title_ar: "الذكاء الاصطناعي في اللوجستيات والشحن وسلاسل الإمداد في مصر والشرق الأوسط"
 title_en: "Applied AI in MENA Logistics, Freight, and Supply Chain Operations"
 excerpt_ar: "كيف تساعد الأتمتة واستخراج مستندات الشحن وتحديثات العملاء التلقائية شركات اللوجستيات على تقليل التأخير والتكلفة."

@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-20"
 category: fde
 featured: true
-cover: "/assets/articles/cover-mcp-rbac.svg"
+cover: "/assets/articles/cover-mcp-rbac.jpg"
 sourceNote_ar: "مقتطف أمني ومعماري من البابين الرابع والتاسع في موسوعة مهندس الذكاء الاصطناعي الميداني (عقود أدوات MCP ودفاعات OWASP LLM)"
 sourceNote_en: "Security & architecture excerpt from Parts IV & IX of the FDE Enterprise AI Encyclopedia (MCP Tool Boundaries & OWASP LLM Defenses)"
 title_ar: "بروتوكول MCP وإدارة الصلاحيات (RBAC): إزاي نربط الذكاء الاصطناعي ببيانات الشركة بأمان؟"

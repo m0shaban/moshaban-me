@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-18"
 category: policy
 featured: false
-cover: "/assets/articles/cover-pdpl-compliance.svg"
+cover: "/assets/articles/cover-pdpl-compliance.jpg"
 sourceNote_ar: "مقتطف حوكمة وأمن سيادي من الباب التاسع في موسوعة مهندس الذكاء الاصطناعي الميداني (الامتثال والتشفير والتدقيق)"
 sourceNote_en: "Governance & sovereign security excerpt from Part IX of the FDE Enterprise AI Encyclopedia (Compliance, Encryption & Auditability)"
 title_ar: "قوانين حماية البيانات في مصر والسعودية والإمارات (PDPL): إيه معناها عملياً للشركات؟"

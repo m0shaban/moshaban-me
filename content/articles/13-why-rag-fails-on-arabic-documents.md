@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-21"
 category: enterprise-ai
 featured: true
-cover: "/assets/articles/cover-arabic-rag.svg"
+cover: "/assets/articles/cover-arabic-rag.jpg"
 sourceNote_ar: "مقتطف معمّق من الباب الثالث في موسوعة مهندس الذكاء الاصطناعي الميداني (استيعاب العربية وخوارزمية RRF رباعية الطبقات)"
 sourceNote_en: "Deep excerpt from Part III of the FDE Enterprise AI Encyclopedia (Arabic Ingestion, Contextual Headers & Hybrid RRF)"
 title_ar: "ليه أنظمة البحث الذكي (RAG) بتفشل مع المستندات العربية، وإزاي بنحل المشكلة؟"

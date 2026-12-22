@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-22"
 category: perspectives
 featured: false
-cover: "/assets/articles/cover-resilience-field-journey.svg"
+cover: "/assets/articles/cover-resilience-field-journey.jpg"
 sourceNote_ar: "خلاصة تجارب شخصية موثّقة بين منشوراتي على لينكدإن وحوار مجلة 30.30 ومجتمع IEEE أكتوبر"
 sourceNote_en: "Personal reflections drawn from documented milestones across LinkedIn, Magazine 30.30, and IEEE October"
 title_ar: "كيف تتحول الظروف الصعبة لوقود عمل: من إصابة الكاراتيه والورش وسنة الجيش إلى بناء الأنظمة الحقيقية"

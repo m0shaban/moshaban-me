@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-22"
 category: perspectives
 featured: false
-cover: "/assets/articles/cover-edge-vision-plc-safety.svg"
+cover: "/assets/articles/cover-edge-vision-plc-safety.jpg"
 sourceNote_ar: "رؤية هندسية مستخلصة من مقالاتي التقنية على لينكدإن حول الرؤية الحاسوبية الطرفية والسلامة الصناعية ونموذج System 1 / System 2"
 sourceNote_en: "Engineering perspective distilled from my LinkedIn articles on 3-layer industrial edge vision safety and System 1 / System 2 AI design"
 title_ar: "كاميرات المصنع «غبية» لو بتصوّر الحادثة بعد وقوعها: رؤية هندسية للسلامة الصناعية بالذكاء الاصطناعي الطرفي"

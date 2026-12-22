@@ -87,6 +87,19 @@ export const TV_APPEARANCES: TvAppearance[] = [
 
 export const FIELD_PHOTOS: FieldPhotoItem[] = [
   {
+    id: 'saudi-ai-program-2026',
+    src: '/assets/media/saudi_ai_program_2026.jpg',
+    year: '2026',
+    title: {
+      ar: 'تنفيذ المحتوى الفني للبرنامج المهني للذكاء الاصطناعي بالمملكة العربية السعودية',
+      en: 'Open-Source AI Models Professional Program — Saudi Arabia',
+    },
+    context: {
+      ar: 'لقطة توثيقية من بدء تسجيل وتنفيذ المحتوى العلمي للبرنامج المهني المتخصص في استخدام التقنيات مفتوحة المصدر لتطوير نماذج الذكاء الاصطناعي للمملكة العربية السعودية.',
+      en: 'Documentary frame from filming the technical curriculum for a specialized professional program on building AI models with open-source technologies in Saudi Arabia.',
+    },
+  },
+  {
     id: 'mcit-panel',
     src: '/assets/gallery/ms_15.jpg',
     year: 'يوليو 2025',
@@ -267,16 +280,16 @@ export const OFFICIAL_HONORS: HonorDocument[] = [
     src: '/assets/gallery/ms_04.jpg',
     year: '2026',
     title: {
-      ar: 'قرار تشكيل اللجنة الإلكترونية — نقابة المهندسين بالجيزة (2026)',
-      en: 'Official Appointment — Electronic Committee, Giza Syndicate of Engineers (2026)',
+      ar: 'قرار تشكيل اللجنة الإلكترونية ولجنة شباب المهندسين — نقابة المهندسين بالجيزة (2026)',
+      en: 'Official Appointment — Electronic & Young Engineers Committees, Giza Syndicate (2026)',
     },
     issuer: {
       ar: 'نقابة المهندسين المصرية — النقابة الفرعية بالجيزة',
       en: 'Egyptian Syndicate of Engineers — Giza Sub-Syndicate',
     },
     detail: {
-      ar: 'الوثيقة الرسمية لتشكيل اللجان النوعية بالنقابة الفرعية بالجيزة لعام 2026 (عضوية اللجنة الإلكترونية).',
-      en: 'Official 2026 committee formation record appointing Eng. Mohamed Shaban to the Electronic Committee.',
+      ar: 'الوثيقة الرسمية لتشكيل اللجان النوعية بالنقابة الفرعية بالجيزة لعام 2026 (عضوية اللجنة الإلكترونية إلى جانب لجنة شباب المهندسين).',
+      en: 'Official 2026 committee formation record appointing Eng. Mohamed Shaban to both the Electronic Committee and the Young Engineers Committee.',
     },
   },
   {

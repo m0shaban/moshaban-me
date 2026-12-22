@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-19"
 category: fde
 featured: false
-cover: "/assets/articles/cover-demo-to-prod.svg"
+cover: "/assets/articles/cover-demo-to-prod.jpg"
 sourceNote_ar: "مقتطف ميداني من البابين الخامس والعاشر في موسوعة مهندس الذكاء الاصطناعي الميداني (المواصفات القابلة للتنفيذ واختبارات Zero-Mock)"
 sourceNote_en: "Field excerpt from Parts V & X of the FDE Enterprise AI Encyclopedia (Spec-Driven Development & Zero-Mock Production Evals)"
 title_ar: "ليه 80% من تجارب الذكاء الاصطناعي في الشركات بتقف عند الديمو وما بتوصلش للإنتاج؟"

@@ -4,7 +4,7 @@ status: published
 publishDate: "2027-03-11"
 category: policy
 featured: false
-cover: "/assets/articles/cover-pdpl-compliance.svg"
+cover: "/assets/articles/cover-pdpl-compliance.jpg"
 title_ar: "التحول الرقمي الحكومي: كيف ننتقل من رقمنة الأوراق إلى إعادة هندسة الخدمة للمواطن؟"
 title_en: "GovTech Modernization: Moving From Digitized Paperwork to Re-Engineered Citizen Services"
 excerpt_ar: "الفرق الجوهري بين تصوير استمارة ورقية على الإنترنت وبين تبسيط الإجراء نفسه بحيث ينجز المواطن خدمته في دقائق."

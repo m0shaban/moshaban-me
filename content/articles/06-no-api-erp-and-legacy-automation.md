@@ -4,7 +4,7 @@ status: published
 publishDate: "2026-12-17"
 category: fde
 featured: false
-cover: "/assets/articles/cover-erp-bridge.svg"
+cover: "/assets/articles/cover-erp-bridge.jpg"
 sourceNote_ar: "مقتطف هندسي من البابين الأول والثامن في موسوعة مهندس الذكاء الاصطناعي الميداني (الأنظمة القديمة وجسور الأتمتة الآمنة)"
 sourceNote_en: "Engineering excerpt from Parts I & VIII of the FDE Enterprise AI Encyclopedia (Legacy Bridges & Safe Desktop Automation)"
 title_ar: "أتمتة الشركات اللي أنظمتها قديمة بدون API: دروس من أرض المصنع والعمليات"

@@ -4,7 +4,7 @@ status: published
 publishDate: "2027-04-02"
 category: enterprise-ai
 featured: false
-cover: "/assets/articles/cover-arabic-rag-search.svg"
+cover: "/assets/articles/cover-arabic-rag.jpg"
 sourceNote_ar: "مستخلص من تجربتي العملية في هندسة أنظمة RAG الهجينة المعزولة على أكثر من 2 مليون مقطع مستندي"
 sourceNote_en: "Distilled from production systems engineering of air-gapped Hybrid RAG across 2M+ document chunks"
 title_ar: "هندسة أنظمة RAG الهجينة المعزولة على 2 مليون مقطع: كيف تنقذ ذاكرة الـ GPU وتمنع أخطاء SQL؟"
